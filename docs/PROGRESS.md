@@ -8,9 +8,9 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 | --- | --- |
 | 1 · Fondasi | ✅ Selesai — lint, build, screenshot 375×812 & 1440×900 (motion, reduced, no-JS) lulus |
 | 2 · Hero dan intro | ✅ Selesai — intro diverifikasi per frame (0,5–4,6 s), skip, fade scroll, mode statis |
-| Gerbang A · Mockup 12 tampilan proyek | ⏭️ Berikutnya |
-| 3 · Selected Work + 4 studi kasus | Belum |
-| 4 · Panel laptop + Experience | Belum |
+| Gerbang A · Mockup 12 tampilan proyek | ✅ Selesai — 13 mockup kode (12 kartu + 1 layar studi kasus), data contoh |
+| 3 · Selected Work + 4 studi kasus | ✅ Selesai — koreografi p 0,03–0,60 diverifikasi, keyboard roda, buka & kembali dari studi kasus |
+| 4 · Panel laptop + Experience | ⏭️ Berikutnya |
 | 5 · Skills, About, Manifesto, Contact | Belum (versi statis sudah ada) |
 | 6 · QA dan rilis | Belum |
 
@@ -34,6 +34,13 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 - Mode statis: nama lengkap + kipas dekoratif CSS di hero, tanpa kursor.
 - `npm test` (node:test, 12 tes) untuk pose, skala, easing, dan timeline.
 
+## Yang sudah ada (Gerbang A + Fase 3)
+
+- 13 mockup UI dalam kode (`components/mockups/Mockup.tsx`, `app/styles/mockups.css`): nama pasien diburamkan, merek klien diganti nama netral ("FinLoan"), data contoh saja.
+- Pose murni `scatterPose`, `stackPose`, `wheelPose`, `spinRotation`, `storyTarget` (`lib/motion/poses.ts`), diuji (17 tes).
+- Modul `story`: kipas → sebar → tumpuk → roda → putar 3 slot bertahap, inersia per kartu, blok proses (opacity p 0,05→0,075, kata muncul setelah 0,078), caption kartu aktif (keluar 150 ms, masuk 200 ms, geser 8 px), tombol "View case study", roving tabindex + panah ←/→, Enter membuka studi kasus.
+- Studi kasus `/work/[slug]` (MDX di `content/case-studies/`), template PRD lengkap, morph kartu → hero (View Transitions, fallback crossfade 300 ms), "Back to work" kembali ke roda dengan kartu tadi di tengah, event `case_study_open`.
+
 ## Cara melanjutkan
 
 ```bash
@@ -43,7 +50,7 @@ node node_modules/next/dist/bin/next start -p 3100   # jalankan langsung (bukan 
 node scripts/shoot.mjs --out <folder> --sizes 375x812,1440x900 --modes motion,reduced,nojs --stops "0,#work,#experience"
 ```
 
-Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md, mulai Fase 2".
+Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md".
 
 ## Rencana teknis fase berikutnya
 
@@ -77,6 +84,13 @@ Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md, mulai Fase 2".
 20. Huruf h1 dibungkus span `inline-block` (perlu untuk clip-path per huruf); kerning antarhuruf tidak berlaku — selisihnya kecil.
 21. Kipas statis (tanpa JS/reduced motion) memakai CSS: sudut tetap 10,5° (desktop) / 13,4° (mobile), titik putar via `transform-origin`.
 22. Hook QA `window.__INTRO_FREEZE__ = detik` membekukan jam intro (dipakai screenshot Playwright).
+23. Kartu yang "melompat" melewati sisi bawah roda (bungkus slot ±6, tak terlihat) di-snap, bukan dianimasikan melintasi layar.
+24. Caption berganti saat roda **berhenti** (setelah 70% gerakan satu slot), bukan di tengah gerakan.
+25. Tombol "View case study →" adalah label visual di atas kartu aktif (klik tetap mengenai kartu/link di bawahnya).
+26. Fokus keyboard ke kartu saat roda tidak terlihat → lompat ke p 0,57 dengan kartu yang difokus di puncak; fokus ke blok proses sebelum terlihat → lompat ke p 0,1.
+27. Hero studi kasus menampilkan layar pertama proyek; morph dari kartu lain proyek yang sama tetap ke kartu hero itu.
+28. "Layar < 500 px tingginya: y < 0,1 dinaikkan 0,08" diterapkan apa adanya (tidak ada nilai y < 0,1 di tabel sebar, jadi saat ini tidak berpengaruh).
+29. Halaman studi kasus memakai latar memudar di belakang nav agar teks panjang tidak bertabrakan dengan nav.
 
 ## Yang masih perlu diisi Indra (sementara)
 

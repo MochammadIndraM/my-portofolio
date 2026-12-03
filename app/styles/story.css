@@ -173,3 +173,142 @@ html.intro .hero-chips > * {
     top: calc(86% - var(--cw) * 0.46);
   }
 }
+
+/* ── Process block ────────────────────────────────────────────────────── */
+.process-chip {
+  position: relative;
+  display: inline-block;
+  width: calc(0.88em * 600 / 525);
+  height: 0.88em;
+  vertical-align: -0.1em;
+  overflow: hidden;
+  border-radius: 0.2em;
+  background: #eef2f6;
+  box-shadow:
+    0 0.06em 0.18em rgb(27 32 48 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.4);
+}
+.process-chip-shot {
+  position: absolute;
+  left: -4.4em;
+  top: -3.2em;
+  width: 21.8em;
+  height: 28.8em;
+  font-size: 0.077em;
+}
+.motion .process .pw {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+.motion.can-blur .process .pw {
+  filter: blur(6px);
+}
+.motion .process.is-in .pw {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.55s var(--ease-out),
+    filter 0.55s var(--ease-out);
+  transition-delay: calc(var(--wi) * 0.11s);
+}
+.motion .process .process-sub,
+.motion .process .process-btn {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.motion .process.is-in .process-sub {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-out) 0.7s,
+    transform 0.5s var(--ease-out) 0.7s;
+}
+.motion .process.is-in .process-btn {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-out) 0.85s,
+    transform 0.5s var(--ease-out) 0.85s,
+    background-color 150ms var(--ease-out);
+}
+
+/* ── Wheel caption + CTA ──────────────────────────────────────────────── */
+.wheel-caption,
+.wheel-cta {
+  display: none;
+}
+.motion .wheel-caption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18% + var(--cw) * 0.7128 + 14px);
+  display: block;
+  width: max-content;
+  max-width: 92%;
+  translate: -50% 0;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.wc-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+}
+.wc-name {
+  font-size: max(15px, calc(var(--pfs) * 0.42));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.wc-meta {
+  font-size: max(12px, calc(var(--pfs) * 0.25));
+  color: var(--color-subtle);
+}
+.motion .wheel-cta {
+  position: absolute;
+  left: 50%;
+  top: calc(82% + var(--cw) * 0.36);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-bg);
+  font-size: 13px;
+  white-space: nowrap;
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgb(14 16 22 / 0.25);
+}
+.motion .wheel-cta.is-on {
+  opacity: 1;
+  transform: none;
+}
+.motion .card {
+  transition: translate 0.25s var(--ease-out);
+}
+.motion .card:hover {
+  translate: 0 -5px;
+}
+@media (max-width: 819.98px) and (max-aspect-ratio: 11/10) {
+  .motion .wheel-caption {
+    bottom: calc(24% + var(--cw) * 0.7128 + 10px);
+  }
+  .motion .wheel-cta {
+    top: calc(76% + var(--cw) * 0.3);
+    height: 30px;
+    font-size: 12px;
+  }
+}

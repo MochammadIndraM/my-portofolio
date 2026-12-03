@@ -33,7 +33,7 @@ export function MotionRoot() {
     add(createNavModule(engine));
     if (motion) {
       add(createHeroModule(intro));
-      add(createStoryModule(intro));
+      add(createStoryModule(engine, intro));
     }
     engine.start();
 

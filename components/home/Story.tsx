@@ -1,13 +1,30 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 import { profile } from '@/content/profile';
-import { projectBySlug, storyCards } from '@/content/projects';
+import { captionMeta, projectBySlug, storyCards } from '@/content/projects';
+import { Mockup } from '@/components/mockups/Mockup';
 import { ArrowRightIcon, PinIcon } from '@/components/ui/icons';
 import { PixelIcon } from '@/components/pixel/PixelIcon';
 import { FlyingCursor } from './FlyingCursor';
 import { CardFace } from './CardFace';
 
 const nameChars = [...profile.name];
+
+/** "From idea [chip] to interface / built through real process" — muted words in grey. */
+const processWords: { text?: string; muted?: boolean; chip?: boolean; br?: boolean }[] = [
+  { text: 'From', muted: true },
+  { text: 'idea' },
+  { chip: true },
+  { text: 'to', muted: true },
+  { text: 'interface' },
+  { text: 'built', br: true },
+  { text: 'through', muted: true },
+  { text: 'real' },
+  { text: 'process' },
+];
+
+/** The card at the top of the wheel when it forms (card 6). */
+const wheelStart = projectBySlug[storyCards[6].project];
 
 /**
  * #story (1,100vh in motion mode): the hero header scrolls away 1:1 while the
@@ -68,10 +85,25 @@ export function Story() {
           <div className="process">
             <p className="eyebrow">{'// 02 — Selected Work'}</p>
             <h2 id="work-title" className="process-title">
-              <span className="muted-word">From</span> idea <span className="muted-word">to</span>{' '}
-              interface
-              <br />
-              built <span className="muted-word">through</span> real process
+              {processWords.map((w, i) => (
+                <Fragment key={i}>
+                  {w.br && <br />}
+                  {w.chip ? (
+                    <span className="pw process-chip" style={{ '--wi': i } as CSSProperties} aria-hidden="true">
+                      <span className="process-chip-shot">
+                        <Mockup id="mm-tracking" />
+                      </span>
+                    </span>
+                  ) : (
+                    <span
+                      className={w.muted ? 'pw muted-word' : 'pw'}
+                      style={{ '--wi': i } as CSSProperties}
+                    >
+                      {w.text}
+                    </span>
+                  )}{' '}
+                </Fragment>
+              ))}
             </h2>
             <p className="process-sub">Turning designs into fast, accessible web products.</p>
             <a href="#work" className="btn btn-dark process-btn" data-jump="work">
@@ -90,6 +122,8 @@ export function Story() {
                     className="card"
                     data-card={i}
                     data-slug={project.slug}
+                    data-name={project.name}
+                    data-meta={captionMeta(project)}
                     aria-label={`${project.name}: ${card.label}. View case study`}
                   >
                     <CardFace card={card} />
@@ -102,6 +136,16 @@ export function Story() {
               );
             })}
           </ul>
+
+          <p className="wheel-caption" aria-hidden="true">
+            <span className="wc-inner">
+              <span className="wc-name">{wheelStart.name}</span>
+              <span className="wc-meta">{captionMeta(wheelStart)}</span>
+            </span>
+          </p>
+          <span className="wheel-cta" aria-hidden="true">
+            View case study <ArrowRightIcon width={14} height={14} />
+          </span>
         </section>
 
         <div className="panel">

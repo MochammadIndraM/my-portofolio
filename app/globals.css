@@ -2,6 +2,8 @@
 @import "./styles/nav.css" layer(components);
 @import "./styles/sections.css" layer(components);
 @import "./styles/story.css" layer(components);
+@import "./styles/mockups.css" layer(components);
+@import "./styles/case.css" layer(components);
 
 /* ── Breakpoints ─────────────────────────────────────────────────────────────
    Mobile layout: W < 820 && W < H × 1.1 (landscape phones use desktop).

@@ -1,6 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { angleStep, fanPose, riseStartPose } from './poses.ts';
+import {
+  activeCard,
+  angleStep,
+  fanPose,
+  riseStartPose,
+  spinRotation,
+  stackPose,
+  storyTarget,
+  wheelPose,
+} from './poses.ts';
 import { computeScale } from './scale.ts';
 
 const desktop = computeScale(1440, 900);
@@ -44,4 +53,42 @@ test('rise starts below the screen, rotated +8°', () => {
   const start = riseStartPose(target, D);
   assert.equal(start[1], 900 + 218 * 1.2);
   assert.equal(start[2], target[2] + 8);
+});
+
+test('stack alternates tilt direction around the centre', () => {
+  assert.ok(stackPose(0, D)[2] > 0 && stackPose(1, D)[2] < 0);
+  assert.ok(Math.abs(stackPose(1, D)[0] - 720) < 1e-9);
+});
+
+test('wheel: the active card sits exactly top-centre at scale 1.08', () => {
+  const p = wheelPose(6, 0, D);
+  assert.ok(Math.abs(p[0] - 720) < 1e-9);
+  assert.ok(Math.abs(p[1] - 900 * 0.82) < 1e-9);
+  assert.equal(p[2], 0);
+  assert.equal(p[3], 1.08);
+  assert.equal(wheelPose(0, 0, D)[4], 0, 'slot −6 is out of view');
+});
+
+test('spin: 3 slots right → left with a pause at each stop', () => {
+  assert.deepEqual(spinRotation(0.41), { rot: -0, stop: -0 });
+  assert.equal(spinRotation(0.57).rot, -3);
+  // 75% into the first slot window: movement finished (70%), stopped at −1.
+  const s = spinRotation(0.41 + 0.16 / 3 * 0.75);
+  assert.equal(s.rot, -1);
+  assert.equal(s.stop, -1);
+  assert.deepEqual([0, -1, -2, -3].map(activeCard), [6, 7, 8, 9]);
+});
+
+test('cards move right → left while spinning', () => {
+  const before = wheelPose(7, 0, D)[0];
+  const after = wheelPose(7, -1, D)[0];
+  assert.ok(after < before);
+  assert.ok(Math.abs(after - 720) < 1e-9, 'card 7 arrives top-centre after one slot');
+});
+
+test('timeline endpoints: fan at 0, stack at 0.31, wheel stop at 0.57', () => {
+  assert.deepEqual(storyTarget(2, 0, 0, D), fanPose(2, D));
+  assert.deepEqual(storyTarget(4, 0.31, 0, D), stackPose(4, D));
+  const end = storyTarget(9, 0.6, 0, D);
+  assert.ok(Math.abs(end[0] - 720) < 1e-6 && end[3] === 1.08);
 });

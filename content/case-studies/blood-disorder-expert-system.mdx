@@ -1,0 +1,33 @@
+{/* TODO(indra): add the web stack and the accuracy you measured in testing. */}
+
+## Overview
+
+For my undergraduate thesis at Politeknik Negeri Jember I built an expert system for the early detection of blood disorders. The thesis title: *Implementation of the Forward Chaining and Certainty Factor Methods in the Early Detection System for Blood Disorders*.
+
+<Meta />
+
+## Problem
+
+Many blood disorders share early symptoms such as fatigue, pale skin or dizziness. The goal was a system that encodes expert knowledge as rules, asks for symptoms in plain language, and returns the most likely condition together with how certain that conclusion is.
+
+## What I built
+
+- **A symptom checklist** that lets users pick everything that applies, one clear choice at a time.
+- **Forward chaining** inference: starting from the selected symptoms, the system fires matching rules to reach possible disorders.
+- **Certainty factors** to express how confident each conclusion is. When several rules support the same disorder, their factors are combined with `CF = CF1 + CF2 × (1 − CF1)`.
+- **A result screen** that shows the most likely disorder, its certainty and the symptoms that led there, with a clear note that it is not a medical diagnosis.
+- **A knowledge base** of symptom → disorder rules with their certainty factors.
+
+## Results
+
+<Results />
+
+## Screens
+
+The screens below are mockups with sample data.
+
+<Screens />
+
+## What I learned
+
+Turning expert reasoning into rules showed me how much the interface shapes trust: the same result feels very different when the system explains which symptoms it used and how sure it is.
