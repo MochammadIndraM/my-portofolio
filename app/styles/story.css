@@ -1,0 +1,175 @@
+/* ── Hero title (shared) ──────────────────────────────────────────────── */
+.hero-title-wrap {
+  position: relative;
+  align-self: stretch;
+}
+.hero-text {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero-text .ch {
+  display: inline-block;
+}
+.hero-icons,
+.hero-cursor {
+  display: none;
+}
+.hero-icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--ic);
+  height: var(--ic);
+  transform-origin: 50% 50%;
+}
+.hero-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: calc(62 * var(--u));
+  height: calc(62 * var(--u));
+  transform-origin: calc(62 * var(--u) * 5 / 64) calc(62 * var(--u) * 5 / 64);
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Intro initial state (before JS takes over). */
+html.intro .hero-icons,
+html.intro .hero-cursor {
+  display: block;
+}
+html.intro .hero-icon {
+  opacity: 0;
+}
+html.intro .hero-text .ch {
+  clip-path: inset(0 100% 0 0);
+}
+html.intro .hero-sub,
+html.intro .hero-chips > * {
+  opacity: 0;
+}
+
+/* Static layout (no JS / reduced motion): decorative fan in the hero. */
+.hero-fan {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+:root:not(.motion) .hero-fan {
+  display: block;
+}
+:root:not(.motion) .hero {
+  overflow: hidden;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+.fan-card {
+  --R: calc(100vw * 1250 / 1440);
+  --step: 10.5deg;
+  position: absolute;
+  left: calc(53% - var(--cw) / 2);
+  top: calc(86% - var(--cw) * 0.66);
+  width: var(--cw);
+  container-type: inline-size;
+  transform-origin: 50% calc(var(--cw) * 0.66 + var(--R));
+  rotate: calc((var(--i) - 2.5) * var(--step));
+}
+
+/* ── Story stage (motion layout) ──────────────────────────────────────── */
+.motion #story {
+  height: 1100svh;
+}
+.motion .hero {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  height: 100svh;
+  min-height: 0;
+  pointer-events: none;
+}
+.motion .hero a,
+.motion .hero button {
+  pointer-events: auto;
+}
+.motion .work-anchor {
+  position: absolute;
+  left: 0;
+  top: calc(0.45 * (1100svh - 100svh));
+}
+.motion .story-stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  padding: 0;
+  overflow: hidden;
+}
+.motion .work {
+  position: absolute;
+  inset: 0;
+}
+.motion .cards {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: auto;
+  margin: 0;
+}
+.motion .card-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.32);
+  margin: calc(var(--cw) * -0.66) 0 0 calc(var(--cw) * -0.5);
+  transform: translate3d(-200vw, 0, 0);
+}
+.motion .story-stage.is-active .card-item {
+  will-change: transform, opacity;
+}
+.motion .card-caption {
+  display: none;
+}
+.motion .process {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--nav-h) + 3svh);
+  width: min(980px, 100% - 2 * var(--edge));
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.motion .panel {
+  display: none;
+}
+
+@media (max-width: 819.98px) and (max-aspect-ratio: 11/10) {
+  .motion #story {
+    height: 900svh;
+  }
+  .motion .work-anchor {
+    top: calc(0.45 * (900svh - 100svh));
+  }
+  .fan-card {
+    --R: 135vw;
+    --step: 13.4deg;
+    left: calc(50% - var(--cw) / 2);
+    top: calc(86% - var(--cw) * 0.46);
+  }
+}

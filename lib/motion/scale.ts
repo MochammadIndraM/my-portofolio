@@ -1,4 +1,4 @@
-import { clamp } from './math';
+import { clamp } from './math.ts';
 
 /**
  * Scale system from the PRD ("Sistem skala"). Computed on load and resize and

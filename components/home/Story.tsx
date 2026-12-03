@@ -1,7 +1,13 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { profile } from '@/content/profile';
 import { projectBySlug, storyCards } from '@/content/projects';
 import { ArrowRightIcon, PinIcon } from '@/components/ui/icons';
+import { PixelIcon } from '@/components/pixel/PixelIcon';
+import { FlyingCursor } from './FlyingCursor';
+import { CardFace } from './CardFace';
+
+const nameChars = [...profile.name];
 
 /**
  * #story (1,100vh in motion mode): the hero header scrolls away 1:1 while the
@@ -12,10 +18,34 @@ export function Story() {
   return (
     <section id="story" className="story" aria-label="Introduction and selected work">
       <header id="top" className="hero" data-hero>
+        <div className="hero-fan" aria-hidden="true">
+          {storyCards.slice(0, 6).map((card, i) => (
+            <span key={card.screen} className="fan-card" style={{ '--i': i } as CSSProperties}>
+              <span className="card">
+                <CardFace card={card} />
+              </span>
+            </span>
+          ))}
+        </div>
         <div className="hero-inner">
-          <h1 className="hero-title" aria-label={profile.fullName}>
-            <span aria-hidden="true">{profile.name}</span>
-          </h1>
+          <div className="hero-title-wrap">
+            <h1 className="hero-title" aria-label={profile.fullName}>
+              <span className="hero-text" aria-hidden="true">
+                {nameChars.map((ch, i) => (
+                  <span key={i} className={ch === ' ' ? 'ch ch-space' : 'ch'}>
+                    {ch === ' ' ? ' ' : ch}
+                  </span>
+                ))}
+              </span>
+            </h1>
+            <div className="hero-icons" aria-hidden="true">
+              {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+                <span key={i} className="hero-icon">
+                  <PixelIcon index={i} />
+                </span>
+              ))}
+            </div>
+          </div>
           <p className="hero-sub">{profile.heroSubline}</p>
           <div className="hero-chips">
             <span className="hero-chip">
@@ -28,6 +58,7 @@ export function Story() {
             </span>
           </div>
         </div>
+        <FlyingCursor />
       </header>
 
       <span id="work" className="work-anchor" aria-hidden="true" />
@@ -49,7 +80,7 @@ export function Story() {
             </a>
           </div>
 
-          <ul className="cards" aria-label="Project screens">
+          <ul className="cards" aria-label="Project screens" data-offscreen-ok>
             {storyCards.map((card, i) => {
               const project = projectBySlug[card.project];
               return (
@@ -61,12 +92,7 @@ export function Story() {
                     data-slug={project.slug}
                     aria-label={`${project.name}: ${card.label}. View case study`}
                   >
-                    <span className={`card-screen card-tint-${project.tint}`} aria-hidden="true">
-                      <span className="card-placeholder">
-                        <strong>{project.name}</strong>
-                        <span>{card.label}</span>
-                      </span>
-                    </span>
+                    <CardFace card={card} />
                   </Link>
                   <p className="card-caption" aria-hidden="true">
                     <strong>{project.name}</strong>

@@ -7,8 +7,8 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 | Fase | Status |
 | --- | --- |
 | 1 · Fondasi | ✅ Selesai — lint, build, screenshot 375×812 & 1440×900 (motion, reduced, no-JS) lulus |
-| 2 · Hero dan intro | ⏭️ Berikutnya |
-| Gerbang A · Mockup 12 tampilan proyek | Belum |
+| 2 · Hero dan intro | ✅ Selesai — intro diverifikasi per frame (0,5–4,6 s), skip, fade scroll, mode statis |
+| Gerbang A · Mockup 12 tampilan proyek | ⏭️ Berikutnya |
 | 3 · Selected Work + 4 studi kasus | Belum |
 | 4 · Panel laptop + Experience | Belum |
 | 5 · Skills, About, Manifesto, Contact | Belum (versi statis sudah ada) |
@@ -23,6 +23,16 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 - **Semua bagian versi statis** (`components/home/*`): Hero, Selected Work (kartu placeholder), panel, Experience, Skills, About, Manifesto, Contact + footer. Ini juga tampilan no-JS / reduced motion.
 - **Aset dari kode** (`npm run assets`): `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, dan CV PDF placeholder dari `content/profile.ts`.
 - **QA**: `scripts/shoot.mjs` (Playwright + Chrome lokal) → screenshot, cek scroll horizontal, teks terpotong, error konsol.
+
+## Yang sudah ada (Fase 2)
+
+- 7 ikon piksel 9×9 (`content/pixel-icons.ts`, `components/pixel/PixelIcon.tsx`), run horizontal digabung, sel 1,02.
+- Kursor terbang SVG soft clay (`components/home/FlyingCursor.tsx`) di jalur Catmull-Rom PRD, ujung panah di depan.
+- Timeline intro murni + tata letak morph (`lib/motion/intro.ts`), diuji di `lib/motion/intro.test.ts`.
+- Modul `hero` (kursor, ikon, morph huruf, sub-line/chip/badge, fade saat scroll) dan `story` (kipas + kartu naik backOut 1,15 + inersia per kartu).
+- Skip intro: scroll/klik/tombol apa pun → keadaan akhir + event `intro_skipped` (`lib/motion/modules/intro-state.ts`).
+- Mode statis: nama lengkap + kipas dekoratif CSS di hero, tanpa kursor.
+- `npm test` (node:test, 12 tes) untuk pose, skala, easing, dan timeline.
 
 ## Cara melanjutkan
 
@@ -59,6 +69,14 @@ Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md, mulai Fase 2".
 12. CV PDF placeholder dibuat dari data CV di PRD supaya tombol Download CV tidak 404. **Harus diganti CV resmi.**
 13. "Results" studi kasus hanya memuat fakta dari CV; metrik yang belum ada ditandai `TODO(indra)`.
 14. Cache Components aktif: jangan pakai `Date.now()`/`Math.random()` saat render (pakai PRNG berbenih `mulberry32`).
+15. Kursor besar memutar balik ke 0° pada pendekatan akhir (1,15 → 1,27 s) agar mendarat tegak tepat di ujung ikon kursor piksel (serah-terima mulus).
+16. "Rotasi awal +8°" kartu naik ditafsirkan sebagai rotasi kipas + 8°.
+17. Ikon kursor piksel (ikon 1) muncul 1,27–1,33 s (fade + skala 0,8 → 1) bersamaan dengan kursor besar mengecil.
+18. Morph: ikon yang dikonsumsi bergeser ke huruf baru; brightness turun di 45% pertama, lalu memudar saat berputar −62°.
+19. Sub-line dan chip ikut aturan fade judul (masing-masing dari posisi atasnya) agar tidak menyelinap ke bawah nav.
+20. Huruf h1 dibungkus span `inline-block` (perlu untuk clip-path per huruf); kerning antarhuruf tidak berlaku — selisihnya kecil.
+21. Kipas statis (tanpa JS/reduced motion) memakai CSS: sudut tetap 10,5° (desktop) / 13,4° (mobile), titik putar via `transform-origin`.
+22. Hook QA `window.__INTRO_FREEZE__ = detik` membekukan jam intro (dipakai screenshot Playwright).
 
 ## Yang masih perlu diisi Indra (sementara)
 
