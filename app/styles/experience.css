@@ -1,0 +1,153 @@
+/* Experience: SVG timeline, rolling digits, reveals, parallax decor. */
+
+.experience {
+  position: relative;
+  overflow: clip;
+}
+.exp-grid {
+  position: relative;
+  z-index: 1;
+}
+.exp-line {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 4px;
+  height: calc(100% - 20px);
+  overflow: visible;
+}
+/* viewBox is 2 units wide in a 4px box: stroke-width 1 → 2px; vertical stretch keeps the dash maths in path units. */
+.exp-line line {
+  stroke-width: 1;
+}
+.exp-line-bg {
+  stroke: rgb(255 255 255 / 0.1);
+}
+.exp-line-fg {
+  stroke: var(--color-accent);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.motion .exp-line-fg {
+  stroke-dashoffset: 1;
+}
+
+/* Period with rolling year digits (0.4s). */
+.exp-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.35em;
+}
+.ep-digits {
+  display: inline-flex;
+}
+.rd {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+  vertical-align: bottom;
+}
+.rd-col {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d) * -1.2em));
+  transition: transform 0.4s var(--ease-out);
+}
+.ep-month {
+  display: inline-block;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+.ep-month.is-swapping {
+  opacity: 0;
+  transform: translateY(-0.4em);
+}
+
+/* Decorative stickers (parallax). */
+.exp-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.exp-deco {
+  position: absolute;
+  display: block;
+  opacity: 0.55;
+}
+.exp-deco-icon {
+  width: clamp(28px, 3vw, 44px);
+  height: clamp(28px, 3vw, 44px);
+}
+.exp-deco-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.exp-deco-spark {
+  width: clamp(14px, 1.4vw, 22px);
+  height: clamp(14px, 1.4vw, 22px);
+  fill: #f4e3d3;
+}
+.motion .exp-deco {
+  will-change: transform;
+}
+
+/* Stack stickers. */
+.exp-stack .sticker {
+  rotate: var(--r, 0deg);
+}
+
+/* Motion layout: 300vh, cards reveal, stickers pop. */
+.motion .experience {
+  min-height: 300svh;
+}
+.motion .exp-list {
+  gap: 34svh;
+  padding: 4svh 0 18svh;
+}
+.motion .exp-card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.motion.can-blur .exp-card {
+  filter: blur(6px);
+}
+.motion .exp-item.is-in .exp-card {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    filter 0.6s var(--ease-out);
+}
+.motion .exp-stack .sticker {
+  scale: 0;
+  rotate: -14deg;
+}
+.motion .exp-item.is-in .exp-stack .sticker {
+  scale: 1;
+  rotate: var(--r, 0deg);
+  transition:
+    scale 0.5s var(--ease-back) calc(0.35s + var(--k) * 0.12s),
+    rotate 0.5s var(--ease-back) calc(0.35s + var(--k) * 0.12s);
+}
+
+@media (max-width: 819.98px) and (max-aspect-ratio: 11/10) {
+  .exp-decor {
+    display: none;
+  }
+  .exp-line {
+    left: 4px;
+  }
+  .motion .experience {
+    min-height: 0;
+  }
+  .motion .exp-list {
+    gap: 14svh;
+    padding-bottom: 10svh;
+  }
+}

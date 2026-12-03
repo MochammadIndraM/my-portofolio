@@ -2,10 +2,10 @@
  * Batched style writes for the motion loop: a value is only written when it
  * changed since the last frame, so idle elements cost nothing.
  */
-export type StyleWriter = (el: HTMLElement | null | undefined, prop: string, value: string) => void;
+export type StyleWriter = (el: HTMLElement | SVGElement | null | undefined, prop: string, value: string) => void;
 
 export function createStyleWriter(): StyleWriter {
-  const cache = new WeakMap<HTMLElement, Map<string, string>>();
+  const cache = new WeakMap<Element, Map<string, string>>();
   return (el, prop, value) => {
     if (!el) return;
     let c = cache.get(el);

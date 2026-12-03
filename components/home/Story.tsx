@@ -7,6 +7,7 @@ import { ArrowRightIcon, PinIcon } from '@/components/ui/icons';
 import { PixelIcon } from '@/components/pixel/PixelIcon';
 import { FlyingCursor } from './FlyingCursor';
 import { CardFace } from './CardFace';
+import { LaptopPoster } from './LaptopPoster';
 
 const nameChars = [...profile.name];
 
@@ -22,6 +23,21 @@ const processWords: { text?: string; muted?: boolean; chip?: boolean; br?: boole
   { text: 'real' },
   { text: 'process' },
 ];
+
+/** Panel words appear at 0, 0.12, 0.24s and 0.45, 0.57, 0.69, 0.81s once the panel is full. */
+const panelWords = [
+  [
+    { text: 'Not', muted: true, at: 0 },
+    { text: 'just', muted: true, at: 0.12 },
+    { text: 'pixels', at: 0.24 },
+  ],
+  [
+    { text: 'Real', muted: true, at: 0.45 },
+    { text: 'products', at: 0.57 },
+    { text: 'that', muted: true, at: 0.69 },
+    { text: 'ship', at: 0.81 },
+  ],
+] as { text: string; muted?: boolean; at: number }[][];
 
 /** The card at the top of the wheel when it forms (card 6). */
 const wheelStart = projectBySlug[storyCards[6].project];
@@ -148,15 +164,36 @@ export function Story() {
           </span>
         </section>
 
-        <div className="panel">
-          <p className="panel-words">
-            <span className="panel-line panel-line-a">
-              <span className="muted-word">Not just</span> pixels
-            </span>
-            <span className="panel-line panel-line-b">
-              <span className="muted-word">Real</span> products <span className="muted-word">that</span> ship
-            </span>
-          </p>
+        <div className="panel" data-offscreen-ok>
+          <div className="panel-inner">
+            <div className="panel-scene" aria-hidden="true">
+              <canvas className="panel-clouds" />
+            </div>
+            <p className="panel-words">
+              <span className="panel-line panel-line-a">
+                {panelWords[0].map((w) => (
+                  <Fragment key={w.text}>
+                    <span className={w.muted ? 'sw muted-word' : 'sw'} style={{ '--d': `${w.at}s` } as CSSProperties}>
+                      {w.text}
+                    </span>{' '}
+                  </Fragment>
+                ))}
+              </span>
+              <span className="panel-line panel-line-b">
+                {panelWords[1].map((w) => (
+                  <Fragment key={w.text}>
+                    <span className={w.muted ? 'sw muted-word' : 'sw'} style={{ '--d': `${w.at}s` } as CSSProperties}>
+                      {w.text}
+                    </span>{' '}
+                  </Fragment>
+                ))}
+              </span>
+            </p>
+            <div className="laptop-slot" aria-hidden="true">
+              <LaptopPoster />
+            </div>
+          </div>
+          <div className="panel-blackout" aria-hidden="true" />
         </div>
       </div>
     </section>

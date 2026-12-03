@@ -215,7 +215,7 @@
 /* Laptop panel (static) */
 .panel {
   position: relative;
-  min-height: 72svh;
+  min-height: 80svh;
   margin-top: 80px;
   border-radius: 28px;
   overflow: hidden;
@@ -279,25 +279,6 @@
 .exp-track {
   position: relative;
   padding-left: 48px;
-}
-.exp-line {
-  position: absolute;
-  left: 11px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  border-radius: 2px;
-  background: rgb(255 255 255 / 0.1);
-  overflow: hidden;
-}
-.exp-line-fill {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--color-accent), #8fb0ff);
-  transform-origin: top;
-}
-.motion .exp-line-fill {
-  transform: scaleY(0);
 }
 .exp-list {
   display: flex;
@@ -840,9 +821,6 @@ html:not(.js) .copy-btn {
   }
   .exp-track {
     padding-left: 32px;
-  }
-  .exp-line {
-    left: 5px;
   }
   .exp-dot {
     left: -34px;
