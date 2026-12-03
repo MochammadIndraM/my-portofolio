@@ -1,0 +1,9 @@
+# Binary assets: never convert line endings (would corrupt the PDF xref offsets).
+*.pdf binary
+*.png binary
+*.ico binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
