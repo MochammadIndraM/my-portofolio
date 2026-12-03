@@ -1,0 +1,274 @@
+/* Fixed nav (z 50). Sizes follow the PRD in units of --n; font sizes have a 12px
+   floor and hit areas a 44px floor for legibility and touch targets. */
+
+.site-nav {
+  --nav-link: var(--color-subtle);
+  --nav-link-active: var(--color-ink);
+  --nav-btn-bg: var(--color-ink);
+  --nav-btn-fg: var(--color-bg);
+  --nav-btn-hover: var(--color-cta-hover);
+  --logo-box: var(--color-ink);
+  --logo-fg: var(--color-bg);
+  --nav-icon: var(--color-ink);
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  pointer-events: none;
+  view-transition-name: site-nav;
+}
+.site-nav[data-nav-theme="dark"]:not(:has(.menu[open])) {
+  --nav-link: #8c8f9a;
+  --nav-link-active: #ffffff;
+  --nav-btn-bg: #ffffff;
+  --nav-btn-fg: var(--color-ink);
+  --nav-btn-hover: #e4e1db;
+  --logo-box: #ffffff;
+  --logo-fg: var(--color-ink);
+  --nav-icon: #ffffff;
+}
+
+.nav-bar {
+  position: relative;
+  z-index: 0;
+  height: var(--nav-h);
+  padding: 0 var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-bar > * {
+  pointer-events: auto;
+}
+
+/* Logo: 46n square monogram. */
+.nav-logo {
+  position: relative;
+  display: block;
+  width: calc(46 * var(--n));
+  height: calc(46 * var(--n));
+  border-radius: calc(12 * var(--n));
+}
+.nav-logo::after {
+  content: "";
+  position: absolute;
+  inset: min(0px, calc((46 * var(--n) - 44px) / 2));
+}
+.nav-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.logo-box {
+  fill: var(--logo-box);
+  transition: fill 300ms var(--ease-out);
+}
+.logo-px {
+  fill: var(--logo-fg);
+  transition: fill 300ms var(--ease-out);
+}
+
+/* Centre links: 15n, weight 400, tracking −0.005em, gap 28n. */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.nav-links ul {
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--n));
+}
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font-size: max(12px, calc(15 * var(--n)));
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--nav-link);
+  transition: color 200ms var(--ease-out);
+}
+.nav-link:hover,
+.nav-link[data-active] {
+  color: var(--nav-link-active);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--ease-out);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--n));
+}
+
+/* Download CV: 42n tall pill, padding 0 16n 0 20n, radius 12n. */
+.nav-cv {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--n));
+  height: max(34px, calc(42 * var(--n)));
+  padding: 0 calc(16 * var(--n)) 0 calc(20 * var(--n));
+  border-radius: calc(12 * var(--n));
+  background: var(--nav-btn-bg);
+  color: var(--nav-btn-fg);
+  font-size: max(12px, calc(15 * var(--n)));
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 300ms var(--ease-out);
+}
+.nav-cv:hover {
+  background: var(--nav-btn-hover);
+}
+.nav-cv::after {
+  content: "";
+  position: absolute;
+  inset: -6px -2px;
+}
+.nav-cv svg {
+  width: max(12px, calc(16 * var(--n)));
+  height: max(12px, calc(16 * var(--n)));
+}
+
+/* ── Mobile menu (<820px): links replaced by a menu button ─────────────── */
+.menu {
+  display: none;
+}
+@media (max-width: 819.98px) {
+  .nav-links {
+    display: none;
+  }
+  .menu {
+    display: block;
+  }
+}
+.menu-summary {
+  list-style: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--nav-icon);
+  cursor: pointer;
+  transition: color 300ms var(--ease-out);
+}
+.menu-summary::-webkit-details-marker {
+  display: none;
+}
+.menu-summary .icon-close {
+  display: none;
+}
+.menu[open] .menu-summary .icon-open {
+  display: none;
+}
+.menu[open] .menu-summary .icon-close {
+  display: block;
+}
+.menu-panel {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: calc(var(--nav-h) + 28px) 24px max(28px, env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  overflow-y: auto;
+}
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.menu-link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 48px;
+  font-size: clamp(30px, 9vw, 44px);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+.menu-link span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-subtle);
+}
+.menu-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 15px;
+  color: var(--color-subtle);
+}
+.menu-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.menu[open] .menu-item {
+  animation: menu-in 420ms var(--ease-out) calc(var(--i, 0) * 60ms) both;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ── Load sequence (home page only, CSS so the CV button never waits on JS) ──
+   0.15–0.35s logo · 0.20 + i×0.03s links rise 6px · 0.23–0.42s CV clip from right */
+@keyframes nav-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes nav-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes nav-clip {
+  from {
+    clip-path: inset(0 0 0 100% round calc(12 * var(--n)));
+  }
+  to {
+    clip-path: inset(0 0 0 0 round calc(12 * var(--n)));
+  }
+}
+html.intro .nav-logo {
+  animation: nav-fade 200ms var(--ease-out) 150ms both;
+}
+html.intro .nav-links li {
+  animation: nav-rise 220ms var(--ease-out) calc(200ms + var(--i, 0) * 30ms) both;
+}
+html.intro .nav-cv {
+  animation: nav-clip 190ms var(--ease-out) 230ms both;
+}
+html.intro .menu-summary {
+  animation: nav-fade 200ms var(--ease-out) 260ms both;
+}

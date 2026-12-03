@@ -1,0 +1,70 @@
+# Progres Pembangunan
+
+Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada remote)
+
+## Status fase
+
+| Fase | Status |
+| --- | --- |
+| 1 · Fondasi | ✅ Selesai — lint, build, screenshot 375×812 & 1440×900 (motion, reduced, no-JS) lulus |
+| 2 · Hero dan intro | ⏭️ Berikutnya |
+| Gerbang A · Mockup 12 tampilan proyek | Belum |
+| 3 · Selected Work + 4 studi kasus | Belum |
+| 4 · Panel laptop + Experience | Belum |
+| 5 · Skills, About, Manifesto, Contact | Belum (versi statis sudah ada) |
+| 6 · QA dan rilis | Belum |
+
+## Yang sudah ada (Fase 1)
+
+- **Token & skala**: warna/font/easing di `app/globals.css` (`@theme`), variabel skala PRD (`--u --n --hfs --ic --pfs --sfs --mfs --lapw --cw`) sebagai fallback CSS + ditulis ulang oleh JS (`lib/motion/scale.ts`, `lib/motion/viewport.ts`).
+- **Nav** (`components/nav/`): logo piksel "IM", link tengah, tombol Download CV, menu mobile `<details>` (jalan tanpa JS), intro nav murni CSS, mode gelap + link aktif + lompatan anchor (modul `lib/motion/modules/nav.ts`).
+- **Engine inti** (`lib/motion/engine.ts`): satu loop rAF, Lenis (hanya pointer halus), berhenti saat idle/tab tersembunyi, `measure()` via ResizeObserver, `jumpTo()` dengan fade jika > 3 layar.
+- **Data konten**: `content/profile.ts`, `content/projects.ts` (4 proyek, 12 kartu), `content/manifesto.ts`.
+- **Semua bagian versi statis** (`components/home/*`): Hero, Selected Work (kartu placeholder), panel, Experience, Skills, About, Manifesto, Contact + footer. Ini juga tampilan no-JS / reduced motion.
+- **Aset dari kode** (`npm run assets`): `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, dan CV PDF placeholder dari `content/profile.ts`.
+- **QA**: `scripts/shoot.mjs` (Playwright + Chrome lokal) → screenshot, cek scroll horizontal, teks terpotong, error konsol.
+
+## Cara melanjutkan
+
+```bash
+npm install
+npm run lint && npm run build
+node node_modules/next/dist/bin/next start -p 3100   # jalankan langsung (bukan npx) agar mudah dihentikan
+node scripts/shoot.mjs --out <folder> --sizes 375x812,1440x900 --modes motion,reduced,nojs --stops "0,#work,#experience"
+```
+
+Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md, mulai Fase 2".
+
+## Rencana teknis fase berikutnya
+
+- **Fase 2 · Hero**: komponen ikon piksel 9×9 (7 bitmap PRD), h1 per huruf (`aria-hidden`), kursor terbang SVG + jalur Catmull-Rom (`lib/motion/math.ts` sudah ada), kartu 0–5 naik (urutan 5,2,0,1,3,4, backOut 1,15), morph ikon → huruf (0,22 s/karakter, sisa ikon `ceil(7·r/14)`), sub-line/chip/badge 5,2–5,9 s, skip intro saat scroll/klik/tombol (+ event `intro_skipped`), hero memudar p 0→0,06. Hapus kelas `intro` saat selesai.
+- **Gerbang A**: 12 mockup UI dalam kode (`components/mockups/`), ukuran dalam `em` (`.card-screen` = 10px pada kartu 218px), data contoh saja.
+- **Fase 3**: modul `story` (kipas → sebar → tumpuk → roda, inersia per kartu), caption, keyboard roda, MDX studi kasus (`content/case-studies/*.mdx` + `mdx-components.tsx`), View Transition kartu → hero studi kasus, "Back to work".
+- **Fase 4**: satu canvas R3F global dengan renderer multi-view sendiri (frameloop `never`, dipanggil dari loop engine, `camera.setViewOffset` untuk zoom ×29) — bukan drei `<View>` agar tidak membaca layout tiap frame; awan shader di canvas WebGL kecil di dalam panel (ikut `clip-path`); poster SVG untuk objek 3D (fallback & reduced motion).
+- **Fase 5–6**: lihat tabel koreografi PRD; analitik Vercel, OG image `next/og`, sitemap/robots, JSON-LD, Lighthouse CI, README.
+
+## Keputusan yang diambil (PRD tidak menjawab / disesuaikan)
+
+1. Kerja di branch `feat/portofolio-v1`, commit per fase (`fase N: …`).
+2. Smooth scroll pakai **Lenis** (lerp 0,06, wheelMultiplier 0,75, delta mode baris ×32 lewat hook `virtualScroll`), hanya di `(pointer: fine)`; sentuh = native.
+3. Skrip di `<head>` memasang kelas `js`, `motion` (bukan reduced motion), `intro` (beranda tanpa hash), `can-blur` (desktop & > 4 core). Tanpa `.motion` = layout statis. Failsafe: jika engine belum jalan 5 s setelah `load`, kembali ke layout statis.
+4. Intro nav (logo, link, tombol CV) murni CSS agar tombol CV terlihat ≤ 0,42 s tanpa menunggu JS.
+5. Ukuran nav mengikuti `n` PRD, tetapi teks min. 12 px dan area sentuh min. 44 px (angka PRD terlalu kecil di 820–1000 px dan ponsel).
+6. `aria-label` logo = "Indra Maulidana — home" (PRD menulis "beranda", sedangkan situs `lang="en"`).
+7. `W = innerWidth` untuk skala (sesuai PRD & media query); posisi elemen memakai lebar layout (`clientWidth`); `H` dari probe `100svh` agar bilah alamat ponsel tidak memicu re-layout.
+8. Penomoran bagian: 01 Hero, 02 Selected Work, 03 Experience, 04 Skills, 05 About, 06 Contact; Manifesto tanpa nomor (h2 `sr-only`).
+9. Lompatan jauh: tirai masuk 120 ms, keluar 200 ms; fokus pindah ke bagian tujuan; hash URL diperbarui dengan `replaceState`.
+10. Nav di Skills berbalik di s = 0,08 (PRD menyebut "paruh pertama Skills" dan "berbalik di s = 0,08"; dipakai yang spesifik).
+11. Link aktif: Work untuk story p 0,05–0,86, Experience mulai p 0,86; Manifesto tanpa link aktif; Contact + footer → Contact.
+12. CV PDF placeholder dibuat dari data CV di PRD supaya tombol Download CV tidak 404. **Harus diganti CV resmi.**
+13. "Results" studi kasus hanya memuat fakta dari CV; metrik yang belum ada ditandai `TODO(indra)`.
+14. Cache Components aktif: jangan pakai `Date.now()`/`Math.random()` saat render (pakai PRNG berbenih `mulberry32`).
+
+## Yang masih perlu diisi Indra (sementara)
+
+- Konfirmasi badge "Open to work" dan kalimat "Open to full-time roles and freelance projects."
+- Stack RSGM UNEJ dan stack web sistem pakar skripsi.
+- URL GitHub (tech lead mencarinya).
+- Metrik hasil untuk studi kasus RSGM, SocioDigitals, skripsi (jika ada).
+- CV PDF resmi → `public/CV-Mochammad-Indra-Maulidana.pdf`.
+- Nanti: screenshot asli proyek (`public/projects/`), foto potret (opsional), domain (`NEXT_PUBLIC_SITE_URL`).
