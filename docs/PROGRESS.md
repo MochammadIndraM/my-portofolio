@@ -10,8 +10,8 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 | 2 · Hero dan intro | ✅ Selesai — intro diverifikasi per frame (0,5–4,6 s), skip, fade scroll, mode statis |
 | Gerbang A · Mockup 12 tampilan proyek | ✅ Selesai — 13 mockup kode (12 kartu + 1 layar studi kasus), data contoh |
 | 3 · Selected Work + 4 studi kasus | ✅ Selesai — koreografi p 0,03–0,60 diverifikasi, keyboard roda, buka & kembali dari studi kasus |
-| 4 · Panel laptop + Experience | ⏭️ Berikutnya |
-| 5 · Skills, About, Manifesto, Contact | Belum (versi statis sudah ada) |
+| 4 · Panel laptop + Experience | ✅ Selesai — panel, laptop 3D, zoom, blackout, timeline Experience diverifikasi (motion + statis) |
+| 5 · Skills, About, Manifesto, Contact | ⏭️ Berikutnya (versi statis sudah ada) |
 | 6 · QA dan rilis | Belum |
 
 ## Yang sudah ada (Fase 1)
@@ -40,6 +40,15 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 - Pose murni `scatterPose`, `stackPose`, `wheelPose`, `spinRotation`, `storyTarget` (`lib/motion/poses.ts`), diuji (17 tes).
 - Modul `story`: kipas → sebar → tumpuk → roda → putar 3 slot bertahap, inersia per kartu, blok proses (opacity p 0,05→0,075, kata muncul setelah 0,078), caption kartu aktif (keluar 150 ms, masuk 200 ms, geser 8 px), tombol "View case study", roving tabindex + panah ←/→, Enter membuka studi kasus.
 - Studi kasus `/work/[slug]` (MDX di `content/case-studies/`), template PRD lengkap, morph kartu → hero (View Transitions, fallback crossfade 300 ms), "Back to work" kembali ke roda dengan kartu tadi di tengah, event `case_study_open`.
+
+## Yang sudah ada (Fase 4)
+
+- Panel laptop (`lib/motion/modules/panel.ts`): jendela membulat (desktop 17%×20%, 12% di atas tengah; mobile 42%×16%, 6% di atas) → layar penuh, radius 14→0 px, gradien + awan berskala 1,18→1, laptop 0,5→1; progres tampil mengejar scroll (bobot 0,09) dan baru mulai setelah roda selesai + kartu menetap.
+- Awan bergerak: shader GLSL fbm di canvas WebGL kecil di dalam panel (`lib/motion/clouds.ts`), opacity 0,78.
+- Laptop 3D prosedural soft clay (`components/three/Laptop.tsx`: RoundedBox + clearcoat, layar = CanvasTexture "Experience"). Satu canvas global R3F dengan renderer multi-view (`components/three/Scene3D.tsx`, `View.tsx`, `lib/three-bridge.ts`), dimuat terpisah setelah hero tampil, render hanya saat objek 3D terlihat, DPR ≤ 1,5 (mobile 1).
+- Yaw −10° → +10° (perspektif 900 px), mengambang ±6n px, zoom `1 + q²×28` ke tengah layar laptop, blackout q 0,45 → 0,85, nav gelap di p > 0,985.
+- Experience (`lib/motion/modules/experience.ts`): garis SVG `stroke-dashoffset`, titik menyala di 50% viewport, periode aktif dengan digit tahun bergulung 0,4 s, kartu muncul (fade, naik 40 px, blur) saat 20% terlihat, statistik menghitung 1,2 s, stiker stack muncul dengan pegas (jeda 120 ms, −14° → sudut istirahat), dekorasi parallax kedalaman 0,7–1,3.
+- Poster SVG laptop untuk tanpa JS, reduced motion, dan sebelum Three.js termuat.
 
 ## Cara melanjutkan
 
@@ -91,6 +100,12 @@ Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md".
 27. Hero studi kasus menampilkan layar pertama proyek; morph dari kartu lain proyek yang sama tetap ke kartu hero itu.
 28. "Layar < 500 px tingginya: y < 0,1 dinaikkan 0,08" diterapkan apa adanya (tidak ada nilai y < 0,1 di tabel sebar, jadi saat ini tidak berpengaruh).
 29. Halaman studi kasus memakai latar memudar di belakang nav agar teks panjang tidak bertabrakan dengan nav.
+30. Panel muncul dengan fade di 6% pertama progresnya (PRD tidak menyebut cara jendela awal muncul).
+31. Awan dirender di canvas WebGL kecil di dalam panel (bukan canvas global) agar ikut terpotong clip-path dan berada di belakang teks; laptop & objek manifesto tetap di satu canvas global.
+32. Renderer multi-view sendiri menggantikan drei `<View>`: posisi 3D dihitung engine (tanpa getBoundingClientRect per frame) dan zoom ×29 memakai `setViewOffset` (tanpa viewport raksasa).
+33. Laptop mengambang hanya sebelum zoom (amplitudo menuju 0 pada q 0 → 0,15) agar titik zoom tidak bergoyang ×29.
+34. Kotak view laptop = 1,75 × lebar laptop dengan pusat layar di tengah; pusat visual laptop 0,17 lebar di bawah pusat layar.
+35. Experience di mobile: tinggi mengikuti konten (satu kolom), dekorasi disembunyikan agar tidak menabrak konten.
 
 ## Yang masih perlu diisi Indra (sementara)
 
