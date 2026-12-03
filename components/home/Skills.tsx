@@ -14,7 +14,7 @@ export function Skills() {
             </h2>
           </div>
 
-          <div className="skills-groups">
+          <div className="skills-groups" data-offscreen-ok>
             {skillGroups.map((g) => (
               <div key={g.title} className="skill-group">
                 <h3 className="skill-group-title">{g.title}</h3>

@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 import { manifestoIntro, manifestoSentence, manifestoTrack, type Segment } from '@/content/manifesto';
+import { ObjectPoster } from './ObjectPoster';
+import { FallText } from './FallText';
 
 function Seg({ seg, i }: { seg: Segment; i: number }) {
   switch (seg.t) {
@@ -10,7 +12,7 @@ function Seg({ seg, i }: { seg: Segment; i: number }) {
             <span key={li} className="mf-intro-line">
               {line.map((w, wi) => (
                 <span key={wi} className={`mf-word${w.muted ? ' mf-muted' : ''}`}>
-                  {w.text}
+                  <FallText text={w.text} />
                 </span>
               ))}
             </span>
@@ -29,7 +31,7 @@ function Seg({ seg, i }: { seg: Segment; i: number }) {
     case 'word':
       return (
         <span className={`mf-item mf-word${seg.muted ? ' mf-muted' : ''}`} data-mf={i}>
-          {seg.text}
+          <FallText text={seg.text} />
         </span>
       );
     case 'label':
@@ -79,7 +81,9 @@ function Seg({ seg, i }: { seg: Segment; i: number }) {
           data-mf={i}
           data-object={seg.object}
           style={{ '--s': seg.size, '--r': `${seg.rotate}deg` } as CSSProperties}
-        />
+        >
+          <ObjectPoster kind={seg.object} />
+        </span>
       );
     case 'spacer':
       return <span className="mf-item mf-spacer" data-mf={i} />;
@@ -94,7 +98,7 @@ export function Manifesto() {
         Manifesto
       </h2>
       <p className="sr-only">{manifestoSentence}</p>
-      <div className="mf-stage">
+      <div className="mf-stage" data-offscreen-ok>
         <div className="mf-track" aria-hidden="true">
           {manifestoTrack.map((seg, i) => (
             <Seg key={i} seg={seg} i={i} />

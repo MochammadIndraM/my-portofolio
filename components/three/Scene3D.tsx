@@ -7,6 +7,7 @@ import { Environment, Lightformer } from '@react-three/drei';
 import { setRenderer, views } from '@/lib/three-bridge';
 import { registry } from './View';
 import { Laptop } from './Laptop';
+import { ManifestoObjects } from './ManifestoObjects';
 
 /**
  * One global, fixed, transparent WebGL canvas for every 3D object.
@@ -104,6 +105,7 @@ export default function Scene3D({ mobile }: { mobile: boolean }) {
       <MultiViewRenderer />
       <RegisterRenderer />
       <Laptop />
+      <ManifestoObjects />
     </Canvas>
   );
 }

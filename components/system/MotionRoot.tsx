@@ -10,6 +10,10 @@ import { createHeroModule } from '@/lib/motion/modules/hero';
 import { createStoryModule } from '@/lib/motion/modules/story';
 import { createPanelModule } from '@/lib/motion/modules/panel';
 import { createExperienceModule } from '@/lib/motion/modules/experience';
+import { createSkillsModule } from '@/lib/motion/modules/skills';
+import { createAboutModule } from '@/lib/motion/modules/about';
+import { createManifestoModule } from '@/lib/motion/modules/manifesto';
+import { createContactModule, createCursorModule } from '@/lib/motion/modules/contact';
 import { anyViewVisible, getRenderer } from '@/lib/three-bridge';
 
 declare global {
@@ -45,6 +49,11 @@ export function MotionRoot() {
       const story = add(createStoryModule(engine, intro));
       if (story) add(createPanelModule(story));
       add(createExperienceModule());
+      add(createSkillsModule());
+      add(createAboutModule());
+      add(createManifestoModule());
+      add(createContactModule());
+      add(createCursorModule());
     }
 
     // One render per frame for the 3D canvas, only while a 3D view is on screen.

@@ -1,0 +1,231 @@
+/* Phase 5: Skills, About, Manifesto, Contact (motion layout) + cursor follower. */
+
+/* ── Falling characters (Manifesto words, Contact headline) ───────────── */
+.fall-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.fall-ch {
+  display: inline-block;
+}
+.motion .mf-item .fall-ch,
+.motion [data-fall] .fall-ch {
+  opacity: 0;
+  transform: translateY(0.55em) rotate(14deg);
+  transform-origin: 0 100%;
+}
+.motion .mf-item.is-in .fall-ch,
+.motion [data-fall].is-in .fall-ch {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--ease-out) calc(var(--delay, 0s) + var(--ci) * 35ms),
+    transform 0.5s var(--ease-out) calc(var(--delay, 0s) + var(--ci) * 35ms);
+}
+
+/* ── Skills (220vh pinned) ────────────────────────────────────────────── */
+.cert-list {
+  position: relative;
+}
+.motion #skills {
+  height: 220svh;
+  padding: 0;
+}
+.motion .skills-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  padding: calc(var(--nav-h) + 8px) var(--edge) 3svh;
+  overflow: hidden;
+  background: var(--color-dark);
+}
+.motion .skills-inner {
+  perspective: 900px;
+}
+.motion .skills-groups {
+  margin-top: 32px;
+}
+.motion .certs {
+  margin-top: 36px;
+}
+.motion .chip,
+.motion .cert {
+  opacity: 0;
+}
+.motion .skills-stage .chip {
+  will-change: transform, opacity;
+}
+.motion #skills .section-title,
+.motion #skills .eyebrow,
+.motion #skills .skill-group-title,
+.motion #skills .muted-word {
+  transition: color 0.3s var(--ease-out);
+}
+.motion #skills:not(.is-light) .section-title {
+  color: #ffffff;
+}
+.motion #skills:not(.is-light) .muted-word {
+  color: var(--color-grey-on-dark);
+}
+.motion #skills:not(.is-light) .eyebrow,
+.motion #skills:not(.is-light) .skill-group-title {
+  color: #9a9cab;
+}
+.motion #skills.no-pin {
+  height: auto;
+}
+.motion #skills.no-pin .skills-stage {
+  position: relative;
+  height: auto;
+  padding: 140px var(--edge) 120px;
+}
+
+/* ── About ────────────────────────────────────────────────────────────── */
+.motion .about-word {
+  opacity: 0.15;
+}
+.pixel-avatar {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 86%;
+  height: auto;
+  translate: -50% 0;
+  image-rendering: pixelated;
+}
+
+/* ── Manifesto (600vh pinned, one line) ───────────────────────────────── */
+.obj-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+html.three-ready.motion .obj-poster {
+  opacity: 0;
+}
+.motion #manifesto {
+  height: 600svh;
+  padding: 0;
+}
+.motion .mf-stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  height: 100svh;
+  overflow: hidden;
+}
+.motion .mf-track {
+  position: relative;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  gap: 0 0.3em;
+  will-change: transform;
+}
+.motion .mf-intro {
+  margin: 0 0.35em 0 0;
+}
+.motion .mf-spacer {
+  display: block;
+  width: 30vw;
+  height: 1px;
+}
+.motion .mf-pop {
+  scale: 0;
+  rotate: -14deg;
+}
+.motion .mf-item.is-in.mf-pop,
+.motion .mf-item.is-in .mf-pop {
+  scale: 1;
+  rotate: var(--r, 0deg);
+  transition:
+    scale 0.5s var(--ease-back) calc(var(--delay, 0s) + var(--pd, 0s)),
+    rotate 0.5s var(--ease-back) calc(var(--delay, 0s) + var(--pd, 0s));
+}
+.mf-intro .mf-mini:nth-child(4),
+.mf-stack > :nth-child(2) {
+  --pd: 0.12s;
+}
+.mf-intro .mf-mini:nth-child(5) {
+  --pd: 0.24s;
+}
+
+/* ── Cursor follower (desktop, fine pointer) ──────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
+  scale: 0.2222;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    scale 0.25s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out);
+}
+.cursor-dot.is-on {
+  opacity: 1;
+}
+.cursor-dot.is-ring {
+  scale: 1;
+  background-color: rgb(79 124 255 / 0.08);
+}
+
+@media (max-width: 819.98px) and (max-aspect-ratio: 11/10) {
+  .motion #manifesto {
+    height: 450svh;
+  }
+  .motion .skills-head .section-title {
+    font-size: 34px;
+  }
+  .motion .skills-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .motion .chips {
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .motion .chip {
+    height: 34px;
+    padding: 0 13px;
+    font-size: 14px;
+  }
+  .motion .certs {
+    margin-top: 22px;
+  }
+  .motion .cert-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .motion .cert {
+    min-height: 118px;
+    padding: 12px 10px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+  .motion .cert-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 8px;
+  }
+  .motion .cert-title {
+    font-size: 12.5px;
+  }
+  .motion .cert-meta {
+    font-size: 10px;
+  }
+}

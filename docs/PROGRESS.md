@@ -11,8 +11,8 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 | Gerbang A · Mockup 12 tampilan proyek | ✅ Selesai — 13 mockup kode (12 kartu + 1 layar studi kasus), data contoh |
 | 3 · Selected Work + 4 studi kasus | ✅ Selesai — koreografi p 0,03–0,60 diverifikasi, keyboard roda, buka & kembali dari studi kasus |
 | 4 · Panel laptop + Experience | ✅ Selesai — panel, laptop 3D, zoom, blackout, timeline Experience diverifikasi (motion + statis) |
-| 5 · Skills, About, Manifesto, Contact | ⏭️ Berikutnya (versi statis sudah ada) |
-| 6 · QA dan rilis | Belum |
+| 5 · Skills, About, Manifesto, Contact | ✅ Selesai — semua bagian diverifikasi (motion, reduced, no-JS) |
+| 6 · QA dan rilis | ⏭️ Berikutnya |
 
 ## Yang sudah ada (Fase 1)
 
@@ -49,6 +49,13 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 - Yaw −10° → +10° (perspektif 900 px), mengambang ±6n px, zoom `1 + q²×28` ke tengah layar laptop, blackout q 0,45 → 0,85, nav gelap di p > 0,985.
 - Experience (`lib/motion/modules/experience.ts`): garis SVG `stroke-dashoffset`, titik menyala di 50% viewport, periode aktif dengan digit tahun bergulung 0,4 s, kartu muncul (fade, naik 40 px, blur) saat 20% terlihat, statistik menghitung 1,2 s, stiker stack muncul dengan pegas (jeda 120 ms, −14° → sudut istirahat), dekorasi parallax kedalaman 0,7–1,3.
 - Poster SVG laptop untuk tanpa JS, reduced motion, dan sebelum Three.js termuat.
+
+## Yang sudah ada (Fase 5)
+
+- Skills (`lib/motion/modules/skills.ts`): 220vh ter-pin, latar #0E1016 → #F2EFEA (s 0–0,15, teks & nav berbalik di 0,08), 15 chip terbang dari posisi acak berbenih (z −400…+200, blur 0–6 px, inersia 0,07 + (i mod 5)×0,01), 3 sertifikat BNSP membuka dari tumpukan (eGlide), hover naik 6 px, parallax pointer ±8 px × kedalaman (lerp 0,08).
+- About (`lib/motion/modules/about.ts`): potret 3 lapis parallax (0,85 / 1 / 1,15), kata ringkasan menyala 0,15 → 1 (progres 0,1 → 0,6), IPK 0,00 → 3,88 dalam 1,4 s; avatar piksel 32×32 dari kode (`components/home/PixelAvatar.tsx`).
+- Manifesto (`lib/motion/modules/manifesto.ts`): 600vh (mobile 450vh), track horizontal W·0,06 → −(lebar − W·0,9), item muncul saat melewati W·0,86 (mobile 0,92) setelah bagian 20% terlihat; huruf jatuh (0,5 s, jeda 35 ms); stiker & objek 3D pop backOut 1,15 berjeda 120 ms; 5 objek 3D (`components/three/ManifestoObjects.tsx`): keycap, mutiara, kursor, bola, kurung kurawal + poster SVG.
+- Contact (`lib/motion/modules/contact.ts`): headline huruf jatuh saat 30% terlihat, tombol magnetik maks 8 px (pegas 300 ms), toast "Email copied" 2 s (Motion), garis bawah tersapu 250 ms; titik pengikut kursor 8 px → cincin 36 px di atas link (opsional PRD, sudah dipasang).
 
 ## Cara melanjutkan
 
@@ -106,6 +113,12 @@ Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md".
 33. Laptop mengambang hanya sebelum zoom (amplitudo menuju 0 pada q 0 → 0,15) agar titik zoom tidak bergoyang ×29.
 34. Kotak view laptop = 1,75 × lebar laptop dengan pusat layar di tengah; pusat visual laptop 0,17 lebar di bawah pusat layar.
 35. Experience di mobile: tinggi mengikuti konten (satu kolom), dekorasi disembunyikan agar tidak menabrak konten.
+36. Skills hanya di-pin jika isinya muat dalam satu layar (cek saat measure); jika tidak (mis. 568×320, 320×568), bagian menggulung biasa dengan animasi yang sama mengikuti posisi scroll.
+37. Di mobile, 3 sertifikat tetap satu baris (kartu ringkas) agar Skills muat dalam satu layar ter-pin.
+38. Chip mulai tak terlihat lalu muncul (opacity 0 → 1 di 30% pertama terbangnya); sertifikat muncul di s 0,42 → 0,52 sebelum membuka.
+39. Objek 3D manifesto berayun (±0,5 rad) alih-alih berputar penuh agar objek pipih tidak terlihat dari samping.
+40. Titik pengikut kursor (opsional di PRD) dipasang di rilis pertama: hanya pointer halus, kursor bawaan tetap terlihat.
+41. Avatar piksel dibangkitkan dari bentuk sederhana (kepala, rambut, bahu) + garis tinta otomatis — netral, tidak meniru wajah asli; ganti dengan foto bila tersedia.
 
 ## Yang masih perlu diisi Indra (sementara)
 

@@ -1,4 +1,5 @@
 import { profile } from '@/content/profile';
+import { PixelAvatar } from './PixelAvatar';
 
 /** #about (normal scroll): 3-layer parallax portrait, word-by-word summary, education. */
 export function About() {
@@ -9,7 +10,7 @@ export function About() {
         <div className="portrait" aria-hidden="true">
           <span className="portrait-shape" data-depth="0.85" />
           <span className="portrait-photo" data-depth="1">
-            <span className="portrait-placeholder">IM</span>
+            <PixelAvatar />
           </span>
           <span className="portrait-sticker sticker bg-pastel-lemon" data-depth="1.15">
             hi, I&apos;m Indra

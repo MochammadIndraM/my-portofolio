@@ -7,6 +7,7 @@ import {
   WhatsAppIcon,
 } from '@/components/ui/icons';
 import { CopyEmailButton } from './CopyEmailButton';
+import { FallText } from './FallText';
 
 /** #contact (dark): big headline, contact actions; followed by the site footer. */
 export function Contact() {
@@ -15,7 +16,13 @@ export function Contact() {
       <div className="contact-inner">
         <p className="eyebrow">{'// 06 — Contact'}</p>
         <h2 id="contact-title" className="contact-title" data-fall>
-          Let&apos;s build something that <span className="muted-word">moves.</span>
+          <span className="sr-only">Let&apos;s build something that moves.</span>
+          <span aria-hidden="true">
+            <FallText text="Let's build something that" />{' '}
+            <span className="muted-word">
+              <FallText text="moves." start={23} />
+            </span>
+          </span>
         </h2>
         <p className="contact-sub">{profile.contactSubline}</p>
 
