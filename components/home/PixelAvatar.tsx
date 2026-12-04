@@ -24,10 +24,17 @@ function paint(): Px[][] {
       if (inEllipse(x, y, 16, 34, 13, 10)) g[y][x] = 'b';
       if (x >= 14 && x <= 17 && y >= 19 && y <= 25) g[y][x] = 's';
       if (inEllipse(x, y, 16, 13.6, 6.6, 7.6)) g[y][x] = 's';
-      const hair = inEllipse(x, y, 16, 11.4, 7.4, 7.4) && (y <= 9 || ((x <= 9 || x >= 22) && y <= 14));
+      const hair =
+        inEllipse(x, y, 16, 11.4, 7.4, 7.4) && (y <= 9 || ((x <= 9 || x >= 22) && y <= 14));
       if (hair) g[y][x] = 'h';
       // Collar.
-      if (y >= 25 && y <= 28 && Math.abs(x + 0.5 - 16) <= 28.5 - y && Math.abs(x + 0.5 - 16) >= 26.5 - y) g[y][x] = 'w';
+      if (
+        y >= 25 &&
+        y <= 28 &&
+        Math.abs(x + 0.5 - 16) <= 28.5 - y &&
+        Math.abs(x + 0.5 - 16) >= 26.5 - y
+      )
+        g[y][x] = 'w';
     }
   }
   g[14][13] = 'k';
@@ -72,7 +79,13 @@ export function PixelAvatar() {
     }
   });
   return (
-    <svg className="pixel-avatar" viewBox="0 0 32 32" shapeRendering="crispEdges" aria-hidden="true" focusable="false">
+    <svg
+      className="pixel-avatar"
+      viewBox="0 0 32 32"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+    >
       {rects.map((r) => (
         <rect key={`${r.x}-${r.y}`} x={r.x} y={r.y} width={r.w + 0.02} height={1.02} fill={r.c} />
       ))}

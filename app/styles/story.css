@@ -185,13 +185,13 @@ html.intro .hero-chips > * {
     0 0.06em 0.18em rgb(27 32 48 / 0.18),
     inset 0 0 0 1px rgb(255 255 255 / 0.4);
 }
+/* Crop of the tracking screen (map area): image scaled up inside the chip. */
 .process-chip-shot {
   position: absolute;
-  left: -4.4em;
-  top: -3.2em;
-  width: 21.8em;
-  height: 28.8em;
-  font-size: 0.077em;
+  left: -35%;
+  top: -31%;
+  width: 170%;
+  aspect-ratio: 1 / 1.32;
 }
 .motion .process .pw {
   display: inline-block;
@@ -413,4 +413,16 @@ html.three-ready.motion .laptop-poster {
     opacity 0.6s var(--ease-out) var(--d),
     transform 0.6s var(--ease-out) var(--d),
     filter 0.6s var(--ease-out) var(--d);
+}
+
+/* Short landscape screens (≤ 560px tall): compact process block so it never
+   collides with the wheel caption. */
+@media (max-height: 560px) {
+  .motion .process-sub,
+  .motion .process-btn {
+    display: none;
+  }
+  .motion .process-title {
+    font-size: max(22px, var(--pfs));
+  }
 }

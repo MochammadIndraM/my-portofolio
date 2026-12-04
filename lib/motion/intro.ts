@@ -25,7 +25,14 @@ export const CURSOR_LAND = 1.27;
 export const CURSOR_OUT = 1.33;
 
 /** Hero cards rise from below: card index → start time. 0.7s each, backOut(1.15). */
-export const CARD_RISE: Record<number, number> = { 5: 0.53, 2: 0.6, 0: 0.63, 1: 0.7, 3: 0.8, 4: 0.86 };
+export const CARD_RISE: Record<number, number> = {
+  5: 0.53,
+  2: 0.6,
+  0: 0.63,
+  1: 0.7,
+  3: 0.8,
+  4: 0.86,
+};
 export const RISE_DURATION = 0.7;
 
 /** Pixel icons 2–7 (index 1–6) pop at 1.27 + (0.03 + j×0.07): scale backOut 0.32s, fade 0.12s. */
@@ -133,13 +140,28 @@ export function morphFrame(m: MorphMetrics, t: number): MorphFrame {
       const x = start + (letterCentre - start) * eOut(u);
       if (u <= 0.45) {
         const p = eOut(u / 0.45);
-        icons.push({ x, scaleX: 1 + 0.25 * p, scaleY: 1 - 0.84 * p, rot: -28 * p, brightness: 1 - p, opacity: 1 });
+        icons.push({
+          x,
+          scaleX: 1 + 0.25 * p,
+          scaleY: 1 - 0.84 * p,
+          rot: -28 * p,
+          brightness: 1 - p,
+          opacity: 1,
+        });
       } else {
         const p = eInOut((u - 0.45) / 0.55);
-        icons.push({ x, scaleX: 1.25, scaleY: 0.16, rot: -28 - 62 * p, brightness: 0, opacity: 1 - p });
+        icons.push({
+          x,
+          scaleX: 1.25,
+          scaleY: 0.16,
+          rot: -28 - 62 * p,
+          brightness: 0,
+          opacity: 1 - p,
+        });
       }
     } else {
-      const x = iconX(a, i - a.consumed) + (iconX(b, i - b.consumed) - iconX(a, i - a.consumed)) * e;
+      const x =
+        iconX(a, i - a.consumed) + (iconX(b, i - b.consumed) - iconX(a, i - a.consumed)) * e;
       icons.push({ x, scaleX: 1, scaleY: 1, rot: 0, brightness: 1, opacity: 1 });
     }
   }

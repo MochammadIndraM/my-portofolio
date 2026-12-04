@@ -66,7 +66,11 @@ export function createStoryModule(engine: Engine, intro: IntroState): StoryModul
 
   const write = (i: number, q: Pose) => {
     const el = items[i];
-    set(el, 'transform', `translate3d(${px(q[0])},${px(q[1])},0) rotate(${num(q[2], 3)}deg) scale(${num(q[3], 4)})`);
+    set(
+      el,
+      'transform',
+      `translate3d(${px(q[0])},${px(q[1])},0) rotate(${num(q[2], 3)}deg) scale(${num(q[3], 4)})`,
+    );
     set(el, 'opacity', num(q[4]));
     set(el, 'visibility', q[4] < 0.01 ? 'hidden' : '');
   };
@@ -95,14 +99,20 @@ export function createStoryModule(engine: Engine, intro: IntroState): StoryModul
     const a = links[idx];
     const easing = 'cubic-bezier(.33,1,.68,1)';
     const out = capInner.animate(
-      [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-8 * dir}px)` }],
+      [
+        { opacity: 1, transform: 'translateX(0)' },
+        { opacity: 0, transform: `translateX(${-8 * dir}px)` },
+      ],
       { duration: 150, easing, fill: 'forwards' },
     );
     out.onfinish = () => {
       capName.textContent = a.dataset.name ?? '';
       capMeta.textContent = a.dataset.meta ?? '';
       capInner.animate(
-        [{ opacity: 0, transform: `translateX(${8 * dir}px)` }, { opacity: 1, transform: 'translateX(0)' }],
+        [
+          { opacity: 0, transform: `translateX(${8 * dir}px)` },
+          { opacity: 1, transform: 'translateX(0)' },
+        ],
         { duration: 200, easing, fill: 'forwards' },
       );
     };
@@ -183,7 +193,8 @@ export function createStoryModule(engine: Engine, intro: IntroState): StoryModul
         p = sectionProgress(ctx.sy, top, height, H);
         items.forEach((_, i) => {
           const target = targetOf(i);
-          disp[i] = intro.enabled && CARD_RISE[i] !== undefined ? riseStartPose(target, dims) : target;
+          disp[i] =
+            intro.enabled && CARD_RISE[i] !== undefined ? riseStartPose(target, dims) : target;
           write(i, disp[i]);
         });
         setTabIndex(stopActive());
@@ -227,7 +238,11 @@ export function createStoryModule(engine: Engine, intro: IntroState): StoryModul
             }
           }
           const dd = disp[i];
-          if (Math.abs(target[0] - dd[0]) > 3 || Math.abs(target[1] - dd[1]) > 3 || Math.abs(target[2] - dd[2]) > 1) {
+          if (
+            Math.abs(target[0] - dd[0]) > 3 ||
+            Math.abs(target[1] - dd[1]) > 3 ||
+            Math.abs(target[2] - dd[2]) > 1
+          ) {
             allSettled = false;
           }
           if (dd.some((v, c) => v !== target[c])) busy = true;

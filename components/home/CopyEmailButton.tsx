@@ -1,14 +1,15 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, LazyMotion, m } from 'motion/react';
 import { CopyIcon } from '@/components/ui/icons';
 import { track } from '@/lib/analytics';
 
-const loadFeatures = () => import('@/lib/motion-features').then((mod) => mod.default);
+const EmailToast = dynamic(() => import('./EmailToast'), { ssr: false });
 
 /** Copies the email address and shows an "Email copied" toast for 2s. */
 export function CopyEmailButton({ email }: { email: string }) {
+  const [used, setUsed] = useState(false);
   const [shown, setShown] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
@@ -29,33 +30,22 @@ export function CopyEmailButton({ email }: { email: string }) {
       ta.remove();
     }
     track('contact_email_copy');
+    setUsed(true);
     setShown(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setShown(false), 2000);
   };
 
   return (
-    <LazyMotion features={loadFeatures} strict>
+    <>
       <button type="button" className="copy-btn btn btn-ghost magnetic" onClick={copy}>
         <CopyIcon width={18} height={18} />
         <span>Copy</span>
         <span className="sr-only"> email address</span>
       </button>
       <div className="toast-region" role="status" aria-live="polite">
-        <AnimatePresence>
-          {shown && (
-            <m.div
-              className="toast"
-              initial={{ opacity: 0, y: 12, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, transition: { duration: 0.15 } }}
-              transition={{ type: 'spring', stiffness: 520, damping: 34 }}
-            >
-              Email copied
-            </m.div>
-          )}
-        </AnimatePresence>
+        {used && <EmailToast shown={shown} />}
       </div>
-    </LazyMotion>
+    </>
   );
 }

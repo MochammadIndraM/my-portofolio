@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { iconsLeft, morphFrame, morphLayout, INTRO_END, MORPH_START, MORPH_STEP, type MorphMetrics } from './intro.ts';
+import {
+  iconsLeft,
+  morphFrame,
+  morphLayout,
+  INTRO_END,
+  MORPH_START,
+  MORPH_STEP,
+  type MorphMetrics,
+} from './intro.ts';
 import { backOut, eGlide } from './easing.ts';
 import { catmullRom } from './math.ts';
 

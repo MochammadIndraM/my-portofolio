@@ -83,9 +83,6 @@
 }
 
 /* ── About ────────────────────────────────────────────────────────────── */
-.motion .about-word {
-  opacity: 0.15;
-}
 .pixel-avatar {
   position: absolute;
   left: 50%;
@@ -229,3 +226,14 @@ html.three-ready.motion .obj-poster {
     font-size: 10px;
   }
 }
+
+/* Skip rendering work while off-screen. Every element here has an explicit
+   size (card box, 100svh sticky stage), so nothing shifts when it renders.
+   Cards 6–11 stay hidden until the stack. */
+.card-item:nth-child(n + 7) .card,
+.case-screen,
+.motion .mf-stage,
+.motion .skills-stage {
+  content-visibility: auto;
+}
+/* Cards 0–5 are the hero fan: laid out up front so the intro never pays for them mid-animation. */

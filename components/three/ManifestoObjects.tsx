@@ -11,7 +11,15 @@ import { ClayMaterial, ViewLights } from './clay';
 /** View rect = slot × 1.6 (30% padding each side); camera frames a ~1-unit object. */
 const FRAME = 1.6;
 
-function Spinner({ id, tilt = 0.35, children }: { id: string; tilt?: number; children: ReactNode }) {
+function Spinner({
+  id,
+  tilt = 0.35,
+  children,
+}: {
+  id: string;
+  tilt?: number;
+  children: ReactNode;
+}) {
   const group = useRef<THREE.Group>(null);
   const setup = useCallback((camera: THREE.PerspectiveCamera) => {
     camera.fov = 30;
@@ -40,7 +48,12 @@ function Keycap() {
       <RoundedBox args={[0.92, 0.5, 0.92]} radius={0.14} smoothness={5}>
         <ClayMaterial color="#f3bca4" />
       </RoundedBox>
-      <RoundedBox args={[0.72, 0.14, 0.72]} radius={0.06} smoothness={4} position={[0, 0.26, -0.03]}>
+      <RoundedBox
+        args={[0.72, 0.14, 0.72]}
+        radius={0.06}
+        smoothness={4}
+        position={[0, 0.26, -0.03]}
+      >
         <ClayMaterial color="#f8d6c6" roughness={0.4} />
       </RoundedBox>
     </group>

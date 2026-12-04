@@ -4,6 +4,8 @@
 .mk {
   --a: #4f63e7;
   --a-soft: color-mix(in srgb, var(--a) 14%, white);
+  /* Accent dark enough for white text (≥ 4.5:1). */
+  --a-ink: color-mix(in srgb, var(--a) 70%, #000);
   position: absolute;
   inset: 0;
   display: flex;
@@ -76,7 +78,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #8a8d98;
+  color: #62656f;
 }
 .mk-strong {
   font-size: 0.95em;
@@ -113,7 +115,7 @@
   height: 2.7em;
   padding: 0 1.1em;
   border-radius: 0.75em;
-  background: var(--a);
+  background: var(--a-ink);
   color: #fff;
   font-size: 0.88em;
   font-weight: 650;
@@ -144,7 +146,7 @@
   overflow: hidden;
 }
 .mk-input-muted {
-  color: #8a8d98;
+  color: #62656f;
 }
 .mk-input-err {
   box-shadow:
@@ -190,7 +192,7 @@
   color: #8a5a0b;
 }
 .mk-chip-on {
-  background: var(--a);
+  background: var(--a-ink);
   color: #fff;
 }
 .mk-card {
@@ -206,8 +208,9 @@
   border-radius: 0.31em;
   background: rgb(27 32 48 / 0.1);
 }
+/* Names are replaced by skeleton bars (no real data); no filter, it is costly to raster. */
 .mk-blur {
-  filter: blur(0.12em);
+  background: rgb(27 32 48 / 0.16);
 }
 .mk-dot {
   width: 0.6em;
@@ -279,10 +282,10 @@
   display: flex;
   align-items: center;
   gap: 0.7em;
-  color: #8a8d98;
+  color: #62656f;
 }
 .mk-steps > span::before {
-  content: "";
+  content: '';
   width: 0.9em;
   height: 0.9em;
   border-radius: 50%;
@@ -322,7 +325,7 @@
 }
 .mk-stepper b.done,
 .mk-stepper b.on {
-  background: var(--a);
+  background: var(--a-ink);
   color: #fff;
 }
 .mk-stepper span {
@@ -351,7 +354,7 @@
 }
 .mk-table > span:first-child {
   height: 2.2em;
-  color: #8a8d98;
+  color: #62656f;
   font-weight: 600;
   font-size: 0.9em;
 }
@@ -389,7 +392,7 @@
   box-shadow: none;
 }
 .mk-check.on i::after {
-  content: "";
+  content: '';
   width: 0.55em;
   height: 0.3em;
   border-left: 0.14em solid #fff;
@@ -401,7 +404,7 @@
   font-style: normal;
   font-family: var(--font-mono);
   font-size: 0.85em;
-  color: #8a8d98;
+  color: #62656f;
   letter-spacing: 0;
 }
 
@@ -481,4 +484,29 @@
 .mk-divider {
   height: 0.1em;
   background: rgb(27 32 48 / 0.08);
+}
+
+/* Internal /mockups sheet used to render the PNGs. */
+.mockup-sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: calc(var(--nav-h) + 24px) 40px 80px;
+}
+.mockup-frame {
+  width: 600px;
+  container-type: inline-size;
+}
+.mockup-frame .card-screen {
+  position: relative;
+  display: block;
+  width: 600px;
+  height: 792px;
+  overflow: hidden;
+  font-size: 4.59cqi;
+}
+.mockup-frame figcaption {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
 }

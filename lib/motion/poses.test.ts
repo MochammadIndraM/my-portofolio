@@ -73,7 +73,7 @@ test('spin: 3 slots right → left with a pause at each stop', () => {
   assert.deepEqual(spinRotation(0.41), { rot: -0, stop: -0 });
   assert.equal(spinRotation(0.57).rot, -3);
   // 75% into the first slot window: movement finished (70%), stopped at −1.
-  const s = spinRotation(0.41 + 0.16 / 3 * 0.75);
+  const s = spinRotation(0.41 + (0.16 / 3) * 0.75);
   assert.equal(s.rot, -1);
   assert.equal(s.stop, -1);
   assert.deepEqual([0, -1, -2, -3].map(activeCard), [6, 7, 8, 9]);

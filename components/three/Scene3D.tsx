@@ -18,14 +18,20 @@ import { ManifestoObjects } from './ManifestoObjects';
  */
 
 function MultiViewRenderer() {
-  const dimRef = useRef<{ scene: THREE.Scene; mat: THREE.MeshBasicMaterial; camera: THREE.OrthographicCamera } | null>(
-    null,
-  );
+  const dimRef = useRef<{
+    scene: THREE.Scene;
+    mat: THREE.MeshBasicMaterial;
+    camera: THREE.OrthographicCamera;
+  } | null>(null);
   useFrame((state) => {
     const { gl, size, scene: defaultScene } = state;
     if (!dimRef.current) {
       const scene = new THREE.Scene();
-      const mat = new THREE.MeshBasicMaterial({ color: '#0e1016', transparent: true, depthTest: false });
+      const mat = new THREE.MeshBasicMaterial({
+        color: '#0e1016',
+        transparent: true,
+        depthTest: false,
+      });
       scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
       dimRef.current = { scene, mat, camera: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
     }
@@ -74,10 +80,36 @@ function MultiViewRenderer() {
 function Studio() {
   return (
     <Environment resolution={128} frames={1}>
-      <Lightformer form="rect" intensity={2.2} position={[0, 5, 3]} scale={[10, 3, 1]} target={[0, 0, 0]} />
-      <Lightformer form="rect" intensity={1.4} color="#ffe5d6" position={[-6, 1, 3]} scale={[3, 7, 1]} target={[0, 0, 0]} />
-      <Lightformer form="rect" intensity={1.4} color="#dce7ff" position={[6, 1, 3]} scale={[3, 7, 1]} target={[0, 0, 0]} />
-      <Lightformer form="circle" intensity={0.8} position={[0, -4, 4]} scale={5} target={[0, 0, 0]} />
+      <Lightformer
+        form="rect"
+        intensity={2.2}
+        position={[0, 5, 3]}
+        scale={[10, 3, 1]}
+        target={[0, 0, 0]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={1.4}
+        color="#ffe5d6"
+        position={[-6, 1, 3]}
+        scale={[3, 7, 1]}
+        target={[0, 0, 0]}
+      />
+      <Lightformer
+        form="rect"
+        intensity={1.4}
+        color="#dce7ff"
+        position={[6, 1, 3]}
+        scale={[3, 7, 1]}
+        target={[0, 0, 0]}
+      />
+      <Lightformer
+        form="circle"
+        intensity={0.8}
+        position={[0, -4, 4]}
+        scale={5}
+        target={[0, 0, 0]}
+      />
     </Environment>
   );
 }

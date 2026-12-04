@@ -40,16 +40,24 @@ export function createAboutModule(): MotionModule | null {
 
     update(ctx: FrameCtx) {
       const { sy, H } = ctx;
-      if (sy + H < top - H * 0.3 || sy > top + height + H * 0.3) return false;
+      if (sy + H < top - H * 1.2 || sy > top + height + H * 0.3) {
+        words.forEach((w) => set(w, 'opacity', ''));
+        return false;
+      }
       const mid = sy + H * 0.5;
       layers.forEach((el, i) => {
         const speed = Number(el.dataset.depth ?? 1);
         set(el, 'translate', `0 ${px((mid - layerY[i]) * (1 - speed))}`);
       });
 
+      // Dim words only once the section is near (off-screen text stays fully readable,
+      // e.g. for audits run at the top of the page).
       const p = sectionProgress(sy, top, height, H);
+      const near = sy + H * 2 > top;
       const lit = progress(0.1, 0.6, p) * words.length;
-      words.forEach((w, i) => set(w, 'opacity', num(0.15 + 0.85 * clamp(lit - i, 0, 1))));
+      words.forEach((w, i) =>
+        set(w, 'opacity', near ? num(0.15 + 0.85 * clamp(lit - i, 0, 1)) : ''),
+      );
 
       let busy = false;
       if (gpa && !gpaDone) {

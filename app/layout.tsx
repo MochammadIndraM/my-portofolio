@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { SiteNav } from '@/components/nav/SiteNav';
 import { ScaleVars } from '@/components/system/ScaleVars';
+import { AnalyticsProvider } from '@/components/system/AnalyticsProvider';
 import { siteDescription, siteTitle, siteUrl } from '@/lib/site';
 import { profile } from '@/content/profile';
 
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <SiteNav />
         {children}
         <ScaleVars />
+        <AnalyticsProvider />
       </body>
     </html>
   );

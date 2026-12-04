@@ -1,18 +1,19 @@
 # Progres Pembangunan
 
-Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada remote)
+Terakhir diperbarui: 4 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada remote)
 
 ## Status fase
 
-| Fase | Status |
-| --- | --- |
-| 1 · Fondasi | ✅ Selesai — lint, build, screenshot 375×812 & 1440×900 (motion, reduced, no-JS) lulus |
-| 2 · Hero dan intro | ✅ Selesai — intro diverifikasi per frame (0,5–4,6 s), skip, fade scroll, mode statis |
-| Gerbang A · Mockup 12 tampilan proyek | ✅ Selesai — 13 mockup kode (12 kartu + 1 layar studi kasus), data contoh |
-| 3 · Selected Work + 4 studi kasus | ✅ Selesai — koreografi p 0,03–0,60 diverifikasi, keyboard roda, buka & kembali dari studi kasus |
-| 4 · Panel laptop + Experience | ✅ Selesai — panel, laptop 3D, zoom, blackout, timeline Experience diverifikasi (motion + statis) |
-| 5 · Skills, About, Manifesto, Contact | ✅ Selesai — semua bagian diverifikasi (motion, reduced, no-JS) |
-| 6 · QA dan rilis | ⏭️ Berikutnya |
+| Fase                                  | Status                                                                                            |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 1 · Fondasi                           | ✅ Selesai — lint, build, screenshot 375×812 & 1440×900 (motion, reduced, no-JS) lulus            |
+| 2 · Hero dan intro                    | ✅ Selesai — intro diverifikasi per frame (0,5–4,6 s), skip, fade scroll, mode statis             |
+| Gerbang A · Mockup 12 tampilan proyek | ✅ Selesai — 13 mockup kode (12 kartu + 1 layar studi kasus), data contoh                         |
+| 3 · Selected Work + 4 studi kasus     | ✅ Selesai — koreografi p 0,03–0,60 diverifikasi, keyboard roda, buka & kembali dari studi kasus  |
+| 4 · Panel laptop + Experience         | ✅ Selesai — panel, laptop 3D, zoom, blackout, timeline Experience diverifikasi (motion + statis) |
+| 5 · Skills, About, Manifesto, Contact | ✅ Selesai — semua bagian diverifikasi (motion, reduced, no-JS)                                   |
+| 6 · QA dan rilis                      | ✅ Selesai — axe 0 pelanggaran, 7 ukuran layar lulus, Lighthouse 91/100/100/100 (lihat catatan)   |
+| Gerbang B · Rilis                     | ⏳ Menunggu isian Indra (daftar di bawah) dan uji di Safari/Firefox + perangkat nyata             |
 
 ## Yang sudah ada (Fase 1)
 
@@ -57,6 +58,20 @@ Terakhir diperbarui: 3 Des 2026 · Branch kerja: `feat/portofolio-v1` (belum ada
 - Manifesto (`lib/motion/modules/manifesto.ts`): 600vh (mobile 450vh), track horizontal W·0,06 → −(lebar − W·0,9), item muncul saat melewati W·0,86 (mobile 0,92) setelah bagian 20% terlihat; huruf jatuh (0,5 s, jeda 35 ms); stiker & objek 3D pop backOut 1,15 berjeda 120 ms; 5 objek 3D (`components/three/ManifestoObjects.tsx`): keycap, mutiara, kursor, bola, kurung kurawal + poster SVG.
 - Contact (`lib/motion/modules/contact.ts`): headline huruf jatuh saat 30% terlihat, tombol magnetik maks 8 px (pegas 300 ms), toast "Email copied" 2 s (Motion), garis bawah tersapu 250 ms; titik pengikut kursor 8 px → cincin 36 px di atas link (opsional PRD, sudah dipasang).
 
+## Yang sudah ada (Fase 6)
+
+- Analitik: Vercel Analytics + Speed Insights (`components/system/AnalyticsProvider.tsx`, aktif hanya di Vercel); event `cta_download_cv`, `contact_email`, `contact_email_copy`, `contact_whatsapp`, `contact_linkedin` (via `data-track`), `case_study_open` (slug), `section_view` (nama bagian), `intro_skipped`.
+- SEO: metadata lengkap, gambar OG 1200×630 dari `next/og` (`app/opengraph-image.tsx`), `sitemap.xml`, `robots.txt`, JSON-LD `Person` (`components/system/PersonJsonLd.tsx`).
+- Tampilan proyek kini gambar (`public/projects/<id>.png`, 1200×1584) yang dirender dari mockup kode oleh `scripts/render-mockups.mjs` (memotret halaman internal `/mockups`, noindex); `next/image` menyajikan AVIF/WebP. Screenshot asli dengan nama sama otomatis menggantikan.
+- Kualitas: Prettier, `npm run typecheck`, `npm test`, `scripts/a11y.mjs` (axe-core), `lighthouserc.json`, workflow `.github/workflows/ci.yml`, README.
+
+### Hasil QA (build produksi lokal, 4 Des 2026)
+
+- axe-core WCAG 2.1 AA: 0 pelanggaran di 5 halaman × reduced/motion × 1440/375.
+- 7 ukuran PRD (375×812, 320×568, 812×375, 568×320, 768×1024, 1440×900, 1920×1080) × motion/reduced/no-JS: tanpa scroll horizontal, tanpa teks terpotong, tanpa error konsol.
+- Lighthouse mobile (default): Performance 86–91, Accessibility 100, Best Practices 100, SEO 100; TBT 50–130 ms, CLS 0. **LCP lab 3,5–4,0 s** (target 2,5 s belum tercapai): elemen LCP adalah huruf h1 yang baru terbuka di intro (1,9–5,2 s, sesuai PRD). Ukur ulang di Vercel (Speed Insights, perangkat nyata).
+- JS awal beranda 168,5 KB gzip (anggaran 180 KB); Three.js + scene (±265 KB) dimuat terpisah saat pengunjung mulai menggulir.
+
 ## Cara melanjutkan
 
 ```bash
@@ -68,13 +83,11 @@ node scripts/shoot.mjs --out <folder> --sizes 375x812,1440x900 --modes motion,re
 
 Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md".
 
-## Rencana teknis fase berikutnya
+## Langkah berikutnya (setelah isian di bawah)
 
-- **Fase 2 · Hero**: komponen ikon piksel 9×9 (7 bitmap PRD), h1 per huruf (`aria-hidden`), kursor terbang SVG + jalur Catmull-Rom (`lib/motion/math.ts` sudah ada), kartu 0–5 naik (urutan 5,2,0,1,3,4, backOut 1,15), morph ikon → huruf (0,22 s/karakter, sisa ikon `ceil(7·r/14)`), sub-line/chip/badge 5,2–5,9 s, skip intro saat scroll/klik/tombol (+ event `intro_skipped`), hero memudar p 0→0,06. Hapus kelas `intro` saat selesai.
-- **Gerbang A**: 12 mockup UI dalam kode (`components/mockups/`), ukuran dalam `em` (`.card-screen` = 10px pada kartu 218px), data contoh saja.
-- **Fase 3**: modul `story` (kipas → sebar → tumpuk → roda, inersia per kartu), caption, keyboard roda, MDX studi kasus (`content/case-studies/*.mdx` + `mdx-components.tsx`), View Transition kartu → hero studi kasus, "Back to work".
-- **Fase 4**: satu canvas R3F global dengan renderer multi-view sendiri (frameloop `never`, dipanggil dari loop engine, `camera.setViewOffset` untuk zoom ×29) — bukan drei `<View>` agar tidak membaca layout tiap frame; awan shader di canvas WebGL kecil di dalam panel (ikut `clip-path`); poster SVG untuk objek 3D (fallback & reduced motion).
-- **Fase 5–6**: lihat tabel koreografi PRD; analitik Vercel, OG image `next/og`, sitemap/robots, JSON-LD, Lighthouse CI, README.
+- Ganti aset sementara (CV, screenshot, foto), deploy ke Vercel, set domain.
+- Ukur Core Web Vitals nyata di Speed Insights; bila LCP p75 > 2,5 s, opsi: percepat intro nama atau jadikan screenshot asli sebagai kandidat LCP.
+- Fase 2 produk (PRD): versi Bahasa Indonesia, formulir kontak, proyek pribadi di roda.
 
 ## Keputusan yang diambil (PRD tidak menjawab / disesuaikan)
 
@@ -119,12 +132,28 @@ Lalu minta Claude: "lanjutkan dari docs/PROGRESS.md".
 39. Objek 3D manifesto berayun (±0,5 rad) alih-alih berputar penuh agar objek pipih tidak terlihat dari samping.
 40. Titik pengikut kursor (opsional di PRD) dipasang di rilis pertama: hanya pointer halus, kursor bawaan tetap terlihat.
 41. Avatar piksel dibangkitkan dari bentuk sederhana (kepala, rambut, bahu) + garis tinta otomatis — netral, tidak meniru wajah asli; ganti dengan foto bila tersedia.
+42. Variabel skala tidak lagi ditulis ulang oleh JS ke `:root`: CSS sudah menghitung rumus PRD yang sama (100vw/100svh), dan penulisan ulang memicu layout ulang seluruh dokumen (±200 ms). JS tetap menghitung nilainya untuk pose.
+43. Three.js dimuat saat pengunjung mulai menggulir ke Selected Work (story p > 0,1), bukan otomatis saat idle — laptop baru muncul di p 0,62.
+44. Modul di bawah lipatan (Experience → Contact) didaftarkan saat browser idle agar tugas boot pendek.
+45. `content-visibility: auto` pada kartu 6–11, layar studi kasus, panggung Skills & Manifesto (ukurannya eksplisit; isi diukur saat bagian mendekat).
+46. Link kartu tidak prefetch saat terlihat, hanya saat hover/fokus; link nav tidak prefetch di beranda (lompatan dalam halaman).
+47. Mockup dirender jadi PNG (lebih murah di-layout & di-raster dibanding ±1.000 node DOM); kode mockup tetap jadi sumber dan fallback.
+48. Toast "Email copied" (Motion) dimuat dinamis saat pertama kali menyalin, agar Motion tidak masuk JS awal.
+49. Teks abu & tombol aksen di mockup digelapkan agar kontras ≥ 4,5:1; nama pasien berupa bilah skeleton (tanpa filter blur).
+50. Kata About diredupkan (0,15) hanya saat bagian sudah dekat layar, agar teks di luar layar tetap terbaca utuh.
+51. Layar pendek (≤ 560 px tinggi): sub-line dan tombol "View All Projects" disembunyikan di mode motion agar tidak bertabrakan dengan caption roda.
+52. Lighthouse CI: Accessibility/Best Practices/SEO = error, Performance = warn (≥ 0,9, median 3 run) karena variasi run lokal 86–91; laporan disimpan sebagai artefak, tidak diunggah publik.
 
-## Yang masih perlu diisi Indra (sementara)
+## Yang masih perlu diisi Indra
 
-- Konfirmasi badge "Open to work" dan kalimat "Open to full-time roles and freelance projects."
-- Stack RSGM UNEJ dan stack web sistem pakar skripsi.
-- URL GitHub (tech lead mencarinya).
-- Metrik hasil untuk studi kasus RSGM, SocioDigitals, skripsi (jika ada).
-- CV PDF resmi → `public/CV-Mochammad-Indra-Maulidana.pdf`.
-- Nanti: screenshot asli proyek (`public/projects/`), foto potret (opsional), domain (`NEXT_PUBLIC_SITE_URL`).
+1. **CV resmi** → ganti `public/CV-Mochammad-Indra-Maulidana.pdf` (sekarang CV sementara yang dibuat dari data PRD).
+2. **Konfirmasi status**: badge "Open to work" dan kalimat "Open to full-time roles and freelance projects." (`content/profile.ts`).
+3. **Stack** RSGM UNEJ dan stack web sistem pakar skripsi (`content/projects.ts`, saat ini "—" / hanya metode).
+4. **URL GitHub** (`profile.githubUrl`); repo ini juga perlu dibuat publik di GitHub (remote belum ada).
+5. **Metrik hasil** studi kasus RSGM, SocioDigitals, skripsi (akurasi, pengguna, dll.) + tinjau bagian Problem/What I learned di `content/case-studies/*.mdx` (bertanda `TODO(indra)`).
+6. **Ukuran tim** SocioDigitals (opsional).
+7. **Screenshot asli** 12 tampilan (+1 rules skripsi) → `public/projects/<id>.(avif|webp|jpg|png)` 1200×1584, data pasien/klien/pengguna diburamkan. Izin menampilkan screenshot MuatMuat, RSGM UNEJ, SocioDigitals perlu dipastikan.
+8. **Foto potret** (opsional) untuk menggantikan avatar piksel di About.
+9. **Domain** → set `NEXT_PUBLIC_SITE_URL` di Vercel (dipakai sitemap, robots, canonical, OG).
+10. **Deploy** ke Vercel, aktifkan Analytics + Speed Insights, lalu uji di Safari, Firefox, dan Android kelas menengah (kriteria penerimaan PRD yang tidak bisa diuji di sini).
+11. **Nomor telepon**: saat ini hanya tombol WhatsApp (tidak ditampilkan sebagai teks) — konfirmasi.

@@ -13,7 +13,8 @@ import path from 'node:path';
 
 const argv = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, arr) => {
-    if (a.startsWith('--')) acc.push([a.slice(2), arr[i + 1]?.startsWith('--') ? 'true' : (arr[i + 1] ?? 'true')]);
+    if (a.startsWith('--'))
+      acc.push([a.slice(2), arr[i + 1]?.startsWith('--') ? 'true' : (arr[i + 1] ?? 'true')]);
     return acc;
   }, []),
 );
@@ -80,7 +81,9 @@ for (const p of paths) {
             const cs = getComputedStyle(el);
             if (cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
             if (r.right > W + 1 || r.left < -1) {
-              cut.push(`${el.tagName.toLowerCase()}.${el.className || ''} "${(el.textContent || '').trim().slice(0, 40)}" [${Math.round(r.left)}→${Math.round(r.right)}]`);
+              cut.push(
+                `${el.tagName.toLowerCase()}.${el.className || ''} "${(el.textContent || '').trim().slice(0, 40)}" [${Math.round(r.left)}→${Math.round(r.right)}]`,
+              );
             }
           }
           return { hscroll, cut: cut.slice(0, 8) };
@@ -98,7 +101,9 @@ for (const p of paths) {
       }
       if (errors.length) {
         problems++;
-        console.log(`✗ ${p} ${w}x${h} ${mode}: console errors:\n    ${errors.slice(0, 6).join('\n    ')}`);
+        console.log(
+          `✗ ${p} ${w}x${h} ${mode}: console errors:\n    ${errors.slice(0, 6).join('\n    ')}`,
+        );
       }
       await ctx.close();
     }

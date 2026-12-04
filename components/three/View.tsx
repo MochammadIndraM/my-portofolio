@@ -14,7 +14,15 @@ export interface Entry {
 }
 export const registry = new Map<string, Entry>();
 
-export function View({ id, setup, children }: { id: string; setup: CameraSetup; children: ReactNode }) {
+export function View({
+  id,
+  setup,
+  children,
+}: {
+  id: string;
+  setup: CameraSetup;
+  children: ReactNode;
+}) {
   const [scene] = useState(() => new THREE.Scene());
   const [camera] = useState(() => new THREE.PerspectiveCamera(30, 1, 0.01, 100));
   useLayoutEffect(() => {
@@ -25,4 +33,3 @@ export function View({ id, setup, children }: { id: string; setup: CameraSetup; 
   }, [id, scene, camera, setup]);
   return createPortal(children, scene, { camera });
 }
-

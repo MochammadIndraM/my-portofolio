@@ -28,7 +28,13 @@ export function FlyingCursor() {
             <feGaussianBlur stdDeviation="2.6" />
           </filter>
         </defs>
-        <path d={ARROW} transform="translate(2.5 4.5)" fill="#1b2030" opacity="0.28" filter="url(#cursor-shadow)" />
+        <path
+          d={ARROW}
+          transform="translate(2.5 4.5)"
+          fill="#1b2030"
+          opacity="0.28"
+          filter="url(#cursor-shadow)"
+        />
         <path
           d={ARROW}
           fill="url(#cursor-body)"

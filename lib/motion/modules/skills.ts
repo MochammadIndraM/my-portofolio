@@ -48,34 +48,47 @@ export function createSkillsModule(): MotionModule | null {
   };
   if (fine) window.addEventListener('pointermove', onPointer, { passive: true });
 
+  let navH = 86;
+  let fitDirty = true;
+  /** Pin only if the content fits under the nav; otherwise scroll normally. */
+  const fit = () => {
+    section.classList.remove('no-pin');
+    pinned = inner.scrollHeight + navH + 24 <= H;
+    section.classList.toggle('no-pin', !pinned);
+    const r = docRect(section);
+    top = r.top;
+    height = r.height;
+    // Certificates start stacked at the centre of their row
+    // (offsetLeft ignores the transforms this module writes).
+    const list = certs[0]?.parentElement;
+    if (list) {
+      certStart = certs.map((c, i) => ({
+        x: list.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2),
+        y: (i - 1) * 8,
+        r: [-9, 4, 11][i] ?? 0,
+      }));
+    }
+  };
+
   return {
     measure(ctx: FrameCtx) {
       W = ctx.W;
       H = ctx.H;
-      // Fit check: content must fit under the nav, otherwise do not pin.
-      section.classList.remove('no-pin');
-      const fits = inner.scrollHeight + ctx.scale.navH + 24 <= H;
-      pinned = fits;
-      section.classList.toggle('no-pin', !fits);
+      navH = ctx.scale.navH;
       const r = docRect(section);
       top = r.top;
       height = r.height;
-      // Certificates start stacked at the centre of their row.
-      const list = certs[0]?.parentElement;
-      if (list) {
-        // Layout positions (offsetLeft ignores the transforms this module writes).
-        certStart = certs.map((c, i) => {
-          return {
-            x: list.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2),
-            y: (i - 1) * 8,
-            r: [-9, 4, 11][i] ?? 0,
-          };
-        });
-      }
+      // The stage skips rendering while far away (content-visibility); its
+      // contents are measured once the section gets close.
+      fitDirty = true;
     },
 
     update(ctx: FrameCtx) {
       const { sy } = ctx;
+      if (fitDirty && sy + H * 2.5 > top) {
+        fitDirty = false;
+        fit();
+      }
       if (sy + H < top - H * 0.2 || sy > top + height + H * 0.2) return false;
       const s = pinned
         ? sectionProgress(sy, top, height, H)
@@ -120,7 +133,11 @@ export function createSkillsModule(): MotionModule | null {
         const st = certStart[i];
         if (!st) return;
         const inv = 1 - cu;
-        set(el, 'transform', `translate3d(${px(st.x * inv)},${px(st.y * inv)},0) rotate(${num(st.r * inv, 2)}deg)`);
+        set(
+          el,
+          'transform',
+          `translate3d(${px(st.x * inv)},${px(st.y * inv)},0) rotate(${num(st.r * inv, 2)}deg)`,
+        );
         set(el, 'opacity', num(show));
       });
       return busy;
@@ -131,4 +148,3 @@ export function createSkillsModule(): MotionModule | null {
     },
   };
 }
-

@@ -26,7 +26,8 @@ export function createContactModule(): MotionModule | null {
   };
   const onLeave = (e: PointerEvent) => {
     const el = e.currentTarget as HTMLElement;
-    el.style.transition = 'transform 300ms var(--ease-back), background-color 150ms, border-color 150ms';
+    el.style.transition =
+      'transform 300ms var(--ease-back), background-color 150ms, border-color 150ms';
     el.style.transform = '';
   };
   magnets.forEach((el) => {
@@ -80,7 +81,9 @@ export function createCursorModule(): MotionModule | null {
       p.y = p.ty;
       dot.classList.add('is-on');
     }
-    const ring = !!(e.target as HTMLElement | null)?.closest?.('a, button, summary, [role="button"]');
+    const ring = !!(e.target as HTMLElement | null)?.closest?.(
+      'a, button, summary, [role="button"]',
+    );
     if (ring !== p.ring) {
       p.ring = ring;
       dot.classList.toggle('is-ring', ring);

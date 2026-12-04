@@ -41,7 +41,9 @@ export function createExperienceModule(): MotionModule | null {
   counters.flat().forEach((el) => (el.textContent = '0'));
 
   const setDigits = (el: HTMLElement | null, year: string) => {
-    el?.querySelectorAll<HTMLElement>('.rd-col').forEach((col, i) => col.style.setProperty('--d', year[i] ?? '0'));
+    el?.querySelectorAll<HTMLElement>('.rd-col').forEach((col, i) =>
+      col.style.setProperty('--d', year[i] ?? '0'),
+    );
   };
   const setMonth = (el: HTMLElement | null, text: string) => {
     if (!el || el.textContent === text) return;
@@ -83,7 +85,8 @@ export function createExperienceModule(): MotionModule | null {
       if (sy + H < top - H * 0.2 || sy > top + height + H * 0.2) return false;
       const mid = sy + H * 0.5;
 
-      if (lineFg) set(lineFg, 'stroke-dashoffset', num(1 - clamp((mid - trackTop) / trackH, 0, 1), 4));
+      if (lineFg)
+        set(lineFg, 'stroke-dashoffset', num(1 - clamp((mid - trackTop) / trackH, 0, 1), 4));
 
       let lit = 0;
       dots.forEach((d, i) => {

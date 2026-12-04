@@ -1,15 +1,16 @@
 import type { StoryCard } from '@/content/projects';
-import { Mockup } from '@/components/mockups/Mockup';
+import { ScreenImage } from '@/components/mockups/ScreenImage';
 
 /**
- * The visual face of a project card: a code-built UI mockup sized in em
- * (10px at a 218px-wide card), so it stays crisp at any card size. Real
- * screenshots will replace the mockups once they exist in public/projects/.
+ * The visual face of a project card: the screen image from public/projects/
+ * (rendered from the code mockups, or a real screenshot once provided),
+ * falling back to the live code mockup. Decorative inside the card link,
+ * which carries its own accessible name.
  */
-export function CardFace({ card }: { card: StoryCard }) {
+export function CardFace({ card, eager = false }: { card: StoryCard; eager?: boolean }) {
   return (
     <span className="card-screen" aria-hidden="true">
-      <Mockup id={card.screen} />
+      <ScreenImage id={card.screen} alt="" sizes="(max-width: 819px) 34vw, 280px" eager={eager} />
     </span>
   );
 }

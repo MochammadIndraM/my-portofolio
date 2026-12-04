@@ -1,11 +1,11 @@
-@import "tailwindcss";
-@import "./styles/nav.css" layer(components);
-@import "./styles/sections.css" layer(components);
-@import "./styles/story.css" layer(components);
-@import "./styles/mockups.css" layer(components);
-@import "./styles/case.css" layer(components);
-@import "./styles/experience.css" layer(components);
-@import "./styles/outro.css" layer(components);
+@import 'tailwindcss';
+@import './styles/nav.css' layer(components);
+@import './styles/sections.css' layer(components);
+@import './styles/story.css' layer(components);
+@import './styles/mockups.css' layer(components);
+@import './styles/case.css' layer(components);
+@import './styles/experience.css' layer(components);
+@import './styles/outro.css' layer(components);
 
 /* ── Breakpoints ─────────────────────────────────────────────────────────────
    Mobile layout: W < 820 && W < H × 1.1 (landscape phones use desktop).
@@ -39,8 +39,8 @@
   --color-pixel-blue: #7c9cf0;
   --color-card: #fbfaf7;
 
-  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -61,7 +61,33 @@
   --nav-h: calc(86 * var(--n));
   --edge: calc(40 * var(--n));
   /* backOut(1.15) sampled into linear() for CSS-driven pops. */
-  --ease-back: linear(0, 0.1639, 0.3103, 0.4401, 0.5544, 0.654, 0.7398, 0.8129, 0.8741, 0.9243, 0.9646, 0.9957, 1.0187, 1.0346, 1.0441, 1.0483, 1.0481, 1.0445, 1.0383, 1.0305, 1.022, 1.0138, 1.0067, 1.0018, 1);
+  --ease-back: linear(
+    0,
+    0.1639,
+    0.3103,
+    0.4401,
+    0.5544,
+    0.654,
+    0.7398,
+    0.8129,
+    0.8741,
+    0.9243,
+    0.9646,
+    0.9957,
+    1.0187,
+    1.0346,
+    1.0441,
+    1.0483,
+    1.0481,
+    1.0445,
+    1.0383,
+    1.0305,
+    1.022,
+    1.0138,
+    1.0067,
+    1.0018,
+    1
+  );
 }
 
 @media (max-width: 819.98px) and (max-aspect-ratio: 11/10) {
@@ -79,6 +105,7 @@
 /* ── Base ─────────────────────────────────────────────────────────────────── */
 @layer base {
   html {
+    overflow-x: clip;
     background: var(--color-bg);
     color: var(--color-ink);
     -webkit-text-size-adjust: 100%;
@@ -93,7 +120,6 @@
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -108,9 +134,6 @@
   h3,
   h4 {
     text-wrap: balance;
-  }
-  p {
-    text-wrap: pretty;
   }
 }
 

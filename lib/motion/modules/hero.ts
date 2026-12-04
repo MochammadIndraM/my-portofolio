@@ -109,7 +109,11 @@ export function createHeroModule(intro: IntroState): MotionModule | null {
       set(text, 'transform', `translate3d(${px(frame.textLeft - textLeft0)},0,0)`);
       chars.forEach((c, i) => {
         const r = frame.reveal[i];
-        set(c, 'clip-path', r >= 1 ? 'none' : `inset(-0.2em ${num((1 - r) * 100, 2)}% -0.2em -0.2em)`);
+        set(
+          c,
+          'clip-path',
+          r >= 1 ? 'none' : `inset(-0.2em ${num((1 - r) * 100, 2)}% -0.2em -0.2em)`,
+        );
       });
       const morphing = t >= MORPH_START;
       icons.forEach((el, i) => {

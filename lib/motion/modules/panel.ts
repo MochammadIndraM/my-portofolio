@@ -105,7 +105,11 @@ export function createPanelModule(story: StoryModule): MotionModule | null {
       set(inner, 'transform-origin', `${px(ax)} ${px(ay)}`);
       set(inner, 'transform', Z > 1.0001 ? `scale(${num(Z, 4)})` : '');
       const size = VIEW * lapw;
-      set(slot, 'transform', `translate3d(${px(ax - size / 2)},${px(ay - size / 2)},0) scale(${num(s, 4)})`);
+      set(
+        slot,
+        'transform',
+        `translate3d(${px(ax - size / 2)},${px(ay - size / 2)},0) scale(${num(s, 4)})`,
+      );
       set(blackout, 'opacity', num(dark));
 
       lap.visible = threeReady && dark < 0.999;

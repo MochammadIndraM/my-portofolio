@@ -122,7 +122,15 @@ export class Engine {
         this.queueMeasure();
       }),
     );
-    const ro = new ResizeObserver(() => this.queueMeasure());
+    // The first ResizeObserver callback only reports the initial size (start() already measures).
+    let initial = true;
+    const ro = new ResizeObserver(() => {
+      if (initial) {
+        initial = false;
+        return;
+      }
+      this.queueMeasure();
+    });
     const main = document.getElementById('main');
     if (main) ro.observe(main);
     this.cleanups.push(() => ro.disconnect());
@@ -227,7 +235,11 @@ export class Engine {
     }
     if (!far) {
       if (this.lenis) {
-        this.lenis.scrollTo(target, { duration: 1.1, easing: eInOut, onComplete: () => onDone?.() });
+        this.lenis.scrollTo(target, {
+          duration: 1.1,
+          easing: eInOut,
+          onComplete: () => onDone?.(),
+        });
       } else {
         window.scrollTo({ top: target, behavior: 'smooth' });
         onDone?.();

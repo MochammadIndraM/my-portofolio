@@ -16,7 +16,7 @@
   pointer-events: none;
   view-transition-name: site-nav;
 }
-.site-nav[data-nav-theme="dark"]:not(:has(.menu[open])) {
+.site-nav[data-nav-theme='dark']:not(:has(.menu[open])) {
   --nav-link: #8c8f9a;
   --nav-link-active: #ffffff;
   --nav-btn-bg: #ffffff;
@@ -49,7 +49,7 @@
   border-radius: calc(12 * var(--n));
 }
 .nav-logo::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: min(0px, calc((46 * var(--n) - 44px) / 2));
 }
@@ -95,7 +95,7 @@
   color: var(--nav-link-active);
 }
 .nav-link::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -138,7 +138,7 @@
   background: var(--nav-btn-hover);
 }
 .nav-cv::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -6px -2px;
 }

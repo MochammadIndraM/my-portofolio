@@ -137,17 +137,99 @@ function encodeIco(png, size) {
 
 // ── PDF (text-only CV) ──────────────────────────────────────────────────────
 const HELV = {
-  ' ': 278, '!': 278, '"': 355, '#': 556, $: 556, '%': 889, '&': 667, "'": 191, '(': 333, ')': 333,
-  '*': 389, '+': 584, ',': 278, '-': 333, '.': 278, '/': 278, ':': 278, ';': 278, '<': 584,
-  '=': 584, '>': 584, '?': 556, '@': 1015, '[': 278, '\\': 278, ']': 278, '^': 469, _: 556,
-  a: 556, b: 556, c: 500, d: 556, e: 556, f: 278, g: 556, h: 556, i: 222, j: 222, k: 500, l: 222,
-  m: 833, n: 556, o: 556, p: 556, q: 556, r: 333, s: 500, t: 278, u: 556, v: 500, w: 722, x: 500,
-  y: 500, z: 500, A: 667, B: 667, C: 722, D: 722, E: 667, F: 611, G: 778, H: 722, I: 278, J: 500,
-  K: 667, L: 556, M: 833, N: 722, O: 778, P: 667, Q: 778, R: 722, S: 667, T: 611, U: 722, V: 667,
-  W: 944, X: 667, Y: 667, Z: 611, '–': 556, '—': 1000, '·': 278, '•': 350, '’': 222, '“': 333, '”': 333,
+  ' ': 278,
+  '!': 278,
+  '"': 355,
+  '#': 556,
+  $: 556,
+  '%': 889,
+  '&': 667,
+  "'": 191,
+  '(': 333,
+  ')': 333,
+  '*': 389,
+  '+': 584,
+  ',': 278,
+  '-': 333,
+  '.': 278,
+  '/': 278,
+  ':': 278,
+  ';': 278,
+  '<': 584,
+  '=': 584,
+  '>': 584,
+  '?': 556,
+  '@': 1015,
+  '[': 278,
+  '\\': 278,
+  ']': 278,
+  '^': 469,
+  _: 556,
+  a: 556,
+  b: 556,
+  c: 500,
+  d: 556,
+  e: 556,
+  f: 278,
+  g: 556,
+  h: 556,
+  i: 222,
+  j: 222,
+  k: 500,
+  l: 222,
+  m: 833,
+  n: 556,
+  o: 556,
+  p: 556,
+  q: 556,
+  r: 333,
+  s: 500,
+  t: 278,
+  u: 556,
+  v: 500,
+  w: 722,
+  x: 500,
+  y: 500,
+  z: 500,
+  A: 667,
+  B: 667,
+  C: 722,
+  D: 722,
+  E: 667,
+  F: 611,
+  G: 778,
+  H: 722,
+  I: 278,
+  J: 500,
+  K: 667,
+  L: 556,
+  M: 833,
+  N: 722,
+  O: 778,
+  P: 667,
+  Q: 778,
+  R: 722,
+  S: 667,
+  T: 611,
+  U: 722,
+  V: 667,
+  W: 944,
+  X: 667,
+  Y: 667,
+  Z: 611,
+  '–': 556,
+  '—': 1000,
+  '·': 278,
+  '•': 350,
+  '’': 222,
+  '“': 333,
+  '”': 333,
 };
 const textWidth = (s, size, bold = false) =>
-  ([...s].reduce((w, ch) => w + (HELV[ch] ?? (/[0-9]/.test(ch) ? 556 : 556)), 0) * size * (bold ? 1.06 : 1)) / 1000;
+  ([...s].reduce((w, ch) => w + (HELV[ch] ?? (/[0-9]/.test(ch) ? 556 : 556)), 0) *
+    size *
+    (bold ? 1.06 : 1)) /
+  1000;
 
 const WIN = { '–': 0x96, '—': 0x97, '·': 0xb7, '•': 0x95, '’': 0x92, '“': 0x93, '”': 0x94 };
 function pdfString(s) {
@@ -185,7 +267,9 @@ function buildCvPdf() {
   const color = (rgb) => ops.push(`${rgb.map((v) => (v / 255).toFixed(3)).join(' ')} rg`);
   const text = (s, size, { bold = false, x = M, rgb = INK } = {}) => {
     color(rgb);
-    ops.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td ${pdfString(s)} Tj ET`);
+    ops.push(
+      `BT /${bold ? 'F2' : 'F1'} ${size} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td ${pdfString(s)} Tj ET`,
+    );
   };
   const SUB = [0x5b, 0x5a, 0x62];
   const line = (size, gap = 1.45) => (y -= size * gap);
@@ -263,7 +347,9 @@ function buildCvPdf() {
 
   heading('Soft skills and languages');
   para(`Soft skills: ${profile.softSkills.join(', ')}`);
-  para(`Languages: ${profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ')}`);
+  para(
+    `Languages: ${profile.languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ')}`,
+  );
 
   const stream = ops.join('\n');
   const objects = [
@@ -299,7 +385,10 @@ const png32 = encodePng(renderLogo(32), 32, 32);
 writeFileSync(out('app/favicon.ico'), encodeIco(png32, 32));
 console.log('✓ app/favicon.ico (32px PNG)');
 
-writeFileSync(out('app/apple-icon.png'), encodePng(renderLogo(180, { fullBleed: true, letterScale: 0.78 }), 180, 180));
+writeFileSync(
+  out('app/apple-icon.png'),
+  encodePng(renderLogo(180, { fullBleed: true, letterScale: 0.78 }), 180, 180),
+);
 console.log('✓ app/apple-icon.png (180px)');
 
 writeFileSync(out(`public/${profile.cvFileName}`), buildCvPdf());

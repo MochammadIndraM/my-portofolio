@@ -20,14 +20,23 @@ export function ObjectPoster({ kind }: { kind: ObjectKind }) {
           <rect x="10" y="24" width="82" height="64" rx="18" fill="#d98466" />
           <rect x="16" y="12" width="70" height="62" rx="15" fill={`url(#${id})`} />
           <rect x="24" y="18" width="40" height="8" rx="4" fill="#fff" opacity="0.45" />
-          <text x="51" y="52" textAnchor="middle" fontSize="20" fontWeight="700" fill="#1b2030" fontFamily="var(--font-mono)">
+          <text
+            x="51"
+            y="52"
+            textAnchor="middle"
+            fontSize="20"
+            fontWeight="700"
+            fill="#1b2030"
+            fontFamily="var(--font-mono)"
+          >
             {'</>'}
           </text>
         </svg>
       );
     case 'pearl':
     case 'ball': {
-      const [a, b, c] = kind === 'pearl' ? ['#fffaf5', '#eadfd6', '#c4b2a6'] : ['#e6f7f1', '#a8dccb', '#6fb7a0'];
+      const [a, b, c] =
+        kind === 'pearl' ? ['#fffaf5', '#eadfd6', '#c4b2a6'] : ['#e6f7f1', '#a8dccb', '#6fb7a0'];
       return (
         <svg className="obj-poster" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <defs>
@@ -38,7 +47,15 @@ export function ObjectPoster({ kind }: { kind: ObjectKind }) {
             </radialGradient>
           </defs>
           <circle cx="50" cy="50" r="42" fill={`url(#${id})`} />
-          <ellipse cx="36" cy="32" rx="12" ry="7" fill="#fff" opacity="0.6" transform="rotate(-25 36 32)" />
+          <ellipse
+            cx="36"
+            cy="32"
+            rx="12"
+            ry="7"
+            fill="#fff"
+            opacity="0.6"
+            transform="rotate(-25 36 32)"
+          />
         </svg>
       );
     }
@@ -65,12 +82,24 @@ export function ObjectPoster({ kind }: { kind: ObjectKind }) {
       return (
         <svg className="obj-poster" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
           <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="11">
-            <path d="M40 14 C26 14 30 34 28 44 C27 49 22 50 18 50 C22 50 27 51 28 56 C30 66 26 86 40 86" stroke="#d7c25c" />
-            <path d="M60 14 C74 14 70 34 72 44 C73 49 78 50 82 50 C78 50 73 51 72 56 C70 66 74 86 60 86" stroke="#d7c25c" />
+            <path
+              d="M40 14 C26 14 30 34 28 44 C27 49 22 50 18 50 C22 50 27 51 28 56 C30 66 26 86 40 86"
+              stroke="#d7c25c"
+            />
+            <path
+              d="M60 14 C74 14 70 34 72 44 C73 49 78 50 82 50 C78 50 73 51 72 56 C70 66 74 86 60 86"
+              stroke="#d7c25c"
+            />
           </g>
           <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="7">
-            <path d="M40 14 C26 14 30 34 28 44 C27 49 22 50 18 50 C22 50 27 51 28 56 C30 66 26 86 40 86" stroke="#f2e08a" />
-            <path d="M60 14 C74 14 70 34 72 44 C73 49 78 50 82 50 C78 50 73 51 72 56 C70 66 74 86 60 86" stroke="#f2e08a" />
+            <path
+              d="M40 14 C26 14 30 34 28 44 C27 49 22 50 18 50 C22 50 27 51 28 56 C30 66 26 86 40 86"
+              stroke="#f2e08a"
+            />
+            <path
+              d="M60 14 C74 14 70 34 72 44 C73 49 78 50 82 50 C78 50 73 51 72 56 C70 66 74 86 60 86"
+              stroke="#f2e08a"
+            />
           </g>
         </svg>
       );

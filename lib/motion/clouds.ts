@@ -28,7 +28,11 @@ export interface Clouds {
 }
 
 export function createClouds(canvas: HTMLCanvasElement): Clouds | null {
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
+  const gl = canvas.getContext('webgl', {
+    premultipliedAlpha: true,
+    antialias: false,
+    alpha: true,
+  });
   if (!gl) return null;
   const compile = (type: number, src: string) => {
     const s = gl.createShader(type)!;

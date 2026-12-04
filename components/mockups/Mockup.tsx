@@ -68,9 +68,27 @@ function MmTracking() {
               <line key={x} x1={x} y1="0" x2={x} y2="115" />
             ))}
           </g>
-          <path d="M-5 70 C40 60 60 95 95 80 S150 30 225 40" stroke="#cdd6e1" strokeWidth="9" fill="none" />
-          <path d="M24 86 C60 92 78 60 112 62 S160 38 190 26" stroke="#ee7b30" strokeWidth="3.2" fill="none" strokeLinecap="round" />
-          <path d="M112 62 S160 38 190 26" stroke="#fff" strokeWidth="3.2" strokeDasharray="1 6" fill="none" strokeLinecap="round" />
+          <path
+            d="M-5 70 C40 60 60 95 95 80 S150 30 225 40"
+            stroke="#cdd6e1"
+            strokeWidth="9"
+            fill="none"
+          />
+          <path
+            d="M24 86 C60 92 78 60 112 62 S160 38 190 26"
+            stroke="#ee7b30"
+            strokeWidth="3.2"
+            fill="none"
+            strokeLinecap="round"
+          />
+          <path
+            d="M112 62 S160 38 190 26"
+            stroke="#fff"
+            strokeWidth="3.2"
+            strokeDasharray="1 6"
+            fill="none"
+            strokeLinecap="round"
+          />
           <circle cx="24" cy="86" r="5" fill="#1b2030" />
           <circle cx="24" cy="86" r="2" fill="#fff" />
           <circle cx="190" cy="26" r="6" fill="#ee7b30" />
@@ -166,10 +184,10 @@ function MmBooking() {
         <span className="mk-field">
           <span className="mk-label">Cargo type</span>
           <span className="mk-input mk-between">
-            Electronics <span style={{ marginLeft: 'auto', color: '#8a8d98' }}>▾</span>
+            Electronics <span style={{ marginLeft: 'auto', color: '#62656f' }}>▾</span>
           </span>
         </span>
-        <span className="mk-btn" style={{ marginTop: 'auto', opacity: 0.55 }}>
+        <span className="mk-btn" style={{ marginTop: 'auto' }}>
           Continue
         </span>
       </span>
@@ -293,23 +311,29 @@ function RsgmSchedule() {
                 alignItems: 'center',
                 padding: '0.45em 0.5em',
                 borderRadius: '0.7em',
-                background: i === 2 ? 'var(--a)' : '#fff',
+                background: i === 2 ? 'var(--a-ink)' : '#fff',
                 color: i === 2 ? '#fff' : undefined,
                 boxShadow: i === 2 ? undefined : 'inset 0 0 0 0.1em rgb(27 32 48 / 0.08)',
               }}
             >
-              <span style={{ fontSize: '0.62em', opacity: 0.75 }}>{d}</span>
+              <span style={{ fontSize: '0.62em' }}>{d}</span>
               <span style={{ fontSize: '0.95em', fontWeight: 700 }}>{n}</span>
             </span>
           ))}
         </span>
         <span className="mk-list">
           {slots.map(([time, who, booked]) => (
-            <span key={time} className="mk-check" style={{ background: booked ? '#fff' : '#f6faf9' }}>
+            <span
+              key={time}
+              className="mk-check"
+              style={{ background: booked ? '#fff' : '#f6faf9' }}
+            >
               <span className="mk-mono" style={{ fontSize: '0.9em', color: '#5b5a62' }}>
                 {time}
               </span>
-              <span style={{ color: booked ? undefined : '#1f9d8f', fontWeight: booked ? 500 : 650 }}>
+              <span
+                style={{ color: booked ? undefined : '#137062', fontWeight: booked ? 500 : 650 }}
+              >
                 {who}
               </span>
               <span
@@ -330,7 +354,10 @@ function RsgmReports() {
   const bars = [46, 62, 54, 78, 70, 92];
   return (
     <Frame accent={ACCENT.rsgm}>
-      <Top brand="Monthly report" right={<span className="mk-btn mk-btn-sm mk-btn-ghost">Export</span>} />
+      <Top
+        brand="Monthly report"
+        right={<span className="mk-btn mk-btn-sm mk-btn-ghost">Export</span>}
+      />
       <span className="mk-body">
         <span className="mk-grid2">
           <span className="mk-tile">
@@ -391,12 +418,17 @@ function SocioLanding() {
   return (
     <Frame accent={ACCENT.socio}>
       <Top brand="FinLoan" right={<span className="mk-btn mk-btn-sm">Apply</span>} />
-      <span className="mk-body" style={{ background: 'linear-gradient(180deg,#f5f6ff,#fbfaf7 70%)' }}>
+      <span
+        className="mk-body"
+        style={{ background: 'linear-gradient(180deg,#f5f6ff,#fbfaf7 70%)' }}
+      >
         <span className="mk-chip mk-chip-a" style={{ alignSelf: 'flex-start' }}>
           For Singapore SMEs
         </span>
         <span className="mk-h">Business loans that move as fast as you do.</span>
-        <span className="mk-p">Check your eligibility in minutes. Transparent rates, no hidden fees.</span>
+        <span className="mk-p">
+          Check your eligibility in minutes. Transparent rates, no hidden fees.
+        </span>
         <span className="mk-row">
           <span className="mk-btn">Check eligibility</span>
           <span className="mk-btn mk-btn-ghost">Rates</span>
@@ -494,8 +526,12 @@ function SocioCalculator() {
             6.5% p.a. · sample estimate
           </span>
           <span className="mk-row" style={{ gap: '0.3em' }}>
-            <span style={{ height: '0.6em', flex: 82, borderRadius: '0.3em', background: '#4f63e7' }} />
-            <span style={{ height: '0.6em', flex: 18, borderRadius: '0.3em', background: '#bab6e0' }} />
+            <span
+              style={{ height: '0.6em', flex: 82, borderRadius: '0.3em', background: '#4f63e7' }}
+            />
+            <span
+              style={{ height: '0.6em', flex: 18, borderRadius: '0.3em', background: '#bab6e0' }}
+            />
           </span>
           <span className="mk-row mk-between mk-label" style={{ fontSize: '0.56em' }}>
             <span>Principal 82%</span>
@@ -566,10 +602,18 @@ function BloodResult() {
             strokeDasharray={`${c * cf} ${c}`}
             transform="rotate(-90 50 50)"
           />
-          <text x="50" y="50" textAnchor="middle" fontSize="20" fontWeight="700" fill="#1b2030" fontFamily="inherit">
+          <text
+            x="50"
+            y="50"
+            textAnchor="middle"
+            fontSize="20"
+            fontWeight="700"
+            fill="#1b2030"
+            fontFamily="inherit"
+          >
             86%
           </text>
-          <text x="50" y="66" textAnchor="middle" fontSize="8" fill="#8a8d98" fontFamily="inherit">
+          <text x="50" y="66" textAnchor="middle" fontSize="8" fill="#62656f" fontFamily="inherit">
             certainty
           </text>
         </svg>
@@ -577,7 +621,10 @@ function BloodResult() {
           <span className="mk-label">Most likely</span>
           <span className="mk-h2">Iron deficiency anemia</span>
         </span>
-        <span className="mk-row" style={{ flexWrap: 'wrap', justifyContent: 'center', gap: '0.35em' }}>
+        <span
+          className="mk-row"
+          style={{ flexWrap: 'wrap', justifyContent: 'center', gap: '0.35em' }}
+        >
           <span className="mk-chip mk-chip-a">Fatigue</span>
           <span className="mk-chip mk-chip-a">Pale skin</span>
           <span className="mk-chip mk-chip-a">Dizziness</span>
@@ -609,7 +656,7 @@ function BloodRules() {
         <span className="mk-list">
           {rules.map(([id, cond, then, cf]) => (
             <span key={id} className="mk-check" style={{ fontSize: '0.74em' }}>
-              <b className="mk-mono" style={{ color: '#d6455d' }}>
+              <b className="mk-mono" style={{ color: '#a92c43' }}>
                 {id}
               </b>
               <span className="mk-mono mk-grow" style={{ letterSpacing: 0 }}>

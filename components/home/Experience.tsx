@@ -74,7 +74,12 @@ export function Experience() {
         </div>
 
         <div className="exp-track">
-          <svg className="exp-line" viewBox="0 0 2 100" preserveAspectRatio="none" aria-hidden="true">
+          <svg
+            className="exp-line"
+            viewBox="0 0 2 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
             <line className="exp-line-bg" x1="1" y1="0" x2="1" y2="100" pathLength={1} />
             <line className="exp-line-fg" x1="1" y1="0" x2="1" y2="100" pathLength={1} />
           </svg>

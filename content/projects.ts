@@ -8,10 +8,7 @@
  */
 
 export type ProjectSlug =
-  | 'muatmuat'
-  | 'rsgm-unej'
-  | 'singapore-fintech-loan'
-  | 'blood-disorder-expert-system';
+  'muatmuat' | 'rsgm-unej' | 'singapore-fintech-loan' | 'blood-disorder-expert-system';
 
 export type ScreenId =
   | 'mm-tracking'
@@ -92,7 +89,9 @@ export const projects: Project[] = [
     summary:
       'A web-based hospital management information system for RSGM UNEJ, covering patient records, scheduling and reporting.',
     // TODO(indra): add measured results (users, load time, etc.) if you have them.
-    results: [{ value: '3', label: 'core modules delivered: patient records, scheduling, reports' }],
+    results: [
+      { value: '3', label: 'core modules delivered: patient records, scheduling, reports' },
+    ],
     screens: [
       { id: 'rsgm-records', caption: 'Patient records (sample data)' },
       { id: 'rsgm-schedule', caption: 'Appointment scheduling' },
@@ -141,7 +140,9 @@ export const projects: Project[] = [
     summary:
       'An expert system for the early detection of blood disorders, combining forward chaining with certainty factors.',
     // TODO(indra): add the test accuracy of the system if you have it.
-    results: [{ value: '2', label: 'inference methods combined: forward chaining + certainty factor' }],
+    results: [
+      { value: '2', label: 'inference methods combined: forward chaining + certainty factor' },
+    ],
     screens: [
       { id: 'blood-symptoms', caption: 'Symptom checklist' },
       { id: 'blood-result', caption: 'Diagnosis with certainty factor' },
@@ -168,7 +169,11 @@ export interface StoryCard {
  * Cards 6–11 join at the stack; the wheel stops on 6 → 7 → 8 → 9 (one per project).
  */
 export const storyCards: StoryCard[] = [
-  { screen: 'socio-landing', project: 'singapore-fintech-loan', label: 'Loan platform landing page' },
+  {
+    screen: 'socio-landing',
+    project: 'singapore-fintech-loan',
+    label: 'Loan platform landing page',
+  },
   { screen: 'mm-tracking', project: 'muatmuat', label: 'Shipment tracking dashboard' },
   { screen: 'rsgm-records', project: 'rsgm-unej', label: 'Patient records' },
   { screen: 'mm-booking', project: 'muatmuat', label: 'Booking form with validation' },

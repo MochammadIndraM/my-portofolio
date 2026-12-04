@@ -1,5 +1,10 @@
 import type { CSSProperties } from 'react';
-import { manifestoIntro, manifestoSentence, manifestoTrack, type Segment } from '@/content/manifesto';
+import {
+  manifestoIntro,
+  manifestoSentence,
+  manifestoTrack,
+  type Segment,
+} from '@/content/manifesto';
 import { ObjectPoster } from './ObjectPoster';
 import { FallText } from './FallText';
 

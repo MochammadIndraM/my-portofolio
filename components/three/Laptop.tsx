@@ -21,10 +21,17 @@ function useScreenTexture() {
   useEffect(() => {
     let alive = true;
     const draw = async () => {
-      const family = getComputedStyle(document.documentElement).getPropertyValue('--font-inter').trim() || 'sans-serif';
-      const mono = getComputedStyle(document.documentElement).getPropertyValue('--font-jetbrains').trim() || 'monospace';
+      const family =
+        getComputedStyle(document.documentElement).getPropertyValue('--font-inter').trim() ||
+        'sans-serif';
+      const mono =
+        getComputedStyle(document.documentElement).getPropertyValue('--font-jetbrains').trim() ||
+        'monospace';
       try {
-        await Promise.all([document.fonts.load(`600 120px ${family}`), document.fonts.load(`500 28px ${mono}`)]);
+        await Promise.all([
+          document.fonts.load(`600 120px ${family}`),
+          document.fonts.load(`500 28px ${mono}`),
+        ]);
       } catch {}
       if (!alive) return;
       const c = document.createElement('canvas');
@@ -121,7 +128,12 @@ export function Laptop() {
         <RoundedBox args={[1, 0.66, 0.034]} radius={0.022} smoothness={4} position={[0, 0, -0.022]}>
           <ClayMaterial color="#cdd1f2" />
         </RoundedBox>
-        <RoundedBox args={[0.955, 0.618, 0.006]} radius={0.016} smoothness={3} position={[0, 0, -0.003]}>
+        <RoundedBox
+          args={[0.955, 0.618, 0.006]}
+          radius={0.016}
+          smoothness={3}
+          position={[0, 0, -0.003]}
+        >
           <meshStandardMaterial color="#151823" roughness={0.35} />
         </RoundedBox>
         <mesh position={[0, 0.004, 0.0012]}>
@@ -134,14 +146,29 @@ export function Laptop() {
         </mesh>
         {/* Base, hinged under the lid and tipped toward the camera. */}
         <group position={[0, -0.335, -0.022]} rotation={[0.16, 0, 0]}>
-          <RoundedBox args={[1, 0.036, 0.68]} radius={0.016} smoothness={4} position={[0, -0.018, 0.34]}>
+          <RoundedBox
+            args={[1, 0.036, 0.68]}
+            radius={0.016}
+            smoothness={4}
+            position={[0, -0.018, 0.34]}
+          >
             <ClayMaterial color="#cdd1f2" />
           </RoundedBox>
-          <RoundedBox args={[0.88, 0.006, 0.27]} radius={0.003} smoothness={2} position={[0, 0.001, 0.188]}>
+          <RoundedBox
+            args={[0.88, 0.006, 0.27]}
+            radius={0.003}
+            smoothness={2}
+            position={[0, 0.001, 0.188]}
+          >
             <meshStandardMaterial color="#b8bdea" roughness={0.7} />
           </RoundedBox>
           <Keys />
-          <RoundedBox args={[0.32, 0.004, 0.17]} radius={0.002} smoothness={2} position={[0, 0.001, 0.47]}>
+          <RoundedBox
+            args={[0.32, 0.004, 0.17]}
+            radius={0.002}
+            smoothness={2}
+            position={[0, 0.001, 0.47]}
+          >
             <ClayMaterial color="#dfe2f8" roughness={0.35} />
           </RoundedBox>
         </group>

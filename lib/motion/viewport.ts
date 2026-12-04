@@ -1,9 +1,12 @@
-import { computeScale, readViewport, writeScaleVars, type Scale } from './scale';
+import { computeScale, readViewport, type Scale } from './scale';
 
 /**
  * Shared viewport/scale state (client only). Measures once on start and on
- * resize (rAF-debounced), writes the CSS custom properties, and notifies
- * subscribers such as the motion engine.
+ * resize (rAF-debounced) and notifies subscribers such as the motion engine.
+ *
+ * The same PRD formulas are defined in CSS on :root (100vw / 100svh based), so
+ * the browser keeps the custom properties in sync by itself. Writing them again
+ * from JS would only force a full-document relayout (≈200 ms on load).
  */
 
 let current: Scale | null = null;
@@ -16,7 +19,6 @@ function measure() {
   const { W, H } = readViewport(probe);
   if (current && current.W === W && Math.abs(current.H - H) < 0.5) return;
   current = computeScale(W, H);
-  writeScaleVars(current);
   subscribers.forEach((fn) => fn(current!));
 }
 

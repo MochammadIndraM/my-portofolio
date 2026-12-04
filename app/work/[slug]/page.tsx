@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ViewTransition } from 'react';
 import { projects, type Project } from '@/content/projects';
-import { Mockup } from '@/components/mockups/Mockup';
+import { ScreenImage } from '@/components/mockups/ScreenImage';
 import { CaseMeta, CaseResults, CaseScreens } from '@/components/case/CaseParts';
 import { BackToWork, TrackCaseStudy } from '@/components/case/CaseClient';
 import { ArrowRightIcon } from '@/components/ui/icons';
@@ -23,7 +23,12 @@ export async function generateMetadata({ params }: PageProps<'/work/[slug]'>): P
     title: project.title,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { type: 'article', url: `/work/${project.slug}`, title: project.title, description: project.summary },
+    openGraph: {
+      type: 'article',
+      url: `/work/${project.slug}`,
+      title: project.title,
+      description: project.summary,
+    },
   };
 }
 
@@ -38,6 +43,7 @@ export default async function CaseStudyPage({ params }: PageProps<'/work/[slug]'
 
   return (
     <>
+      <div className="case-nav-backdrop" aria-hidden="true" />
       <main id="main" className="case">
         <TrackCaseStudy slug={project.slug} />
         <div className="case-wrap">
@@ -52,7 +58,12 @@ export default async function CaseStudyPage({ params }: PageProps<'/work/[slug]'
               <ViewTransition name="case-hero">
                 <span className="case-visual-card">
                   <span className="card-screen">
-                    <Mockup id={project.screens[0].id} />
+                    <ScreenImage
+                      id={project.screens[0].id}
+                      alt={`${project.name}: ${project.screens[0].caption} (mockup with sample data)`}
+                      sizes="300px"
+                      eager
+                    />
                   </span>
                 </span>
               </ViewTransition>

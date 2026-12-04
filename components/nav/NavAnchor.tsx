@@ -29,6 +29,8 @@ export function NavAnchor({ href, navId, onJump, onClick, ...rest }: Props) {
   return (
     <Link
       href={href}
+      // On the home page these are in-page jumps: never prefetch the page you are on.
+      prefetch={pathname === '/' ? false : undefined}
       data-nav-link={navId}
       data-active={onCaseStudy ? '' : undefined}
       onClick={handleClick}

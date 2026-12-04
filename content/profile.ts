@@ -128,7 +128,16 @@ export const experience: Experience[] = [
 export const skillGroups: { title: string; items: string[] }[] = [
   {
     title: 'Frontend',
-    items: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'Zustand'],
+    items: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'React',
+      'Next.js',
+      'Tailwind CSS',
+      'Bootstrap',
+      'Zustand',
+    ],
   },
   { title: 'Backend & Data', items: ['PHP', 'Laravel', 'MySQL', 'PostgreSQL'] },
   { title: 'Tools', items: ['Git', 'Figma', 'WordPress + Elementor'] },

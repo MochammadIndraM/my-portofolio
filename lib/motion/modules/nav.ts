@@ -49,18 +49,25 @@ export function createNavModule(engine: Engine): MotionModule {
     return found;
   };
 
-  const targetFor = (id: string): { y: number; color: string; focus: HTMLElement | null } | null => {
+  const targetFor = (
+    id: string,
+  ): { y: number; color: string; focus: HTMLElement | null } | null => {
     const color = (sec: SectionId) =>
       sec === 'story' || sec === 'about' || (sec === 'skills' && !engine.motion)
         ? 'var(--color-bg)'
         : 'var(--color-dark)';
-    if (id === 'home') return { y: 0, color: color('story'), focus: document.getElementById('top') };
+    if (id === 'home')
+      return { y: 0, color: color('story'), focus: document.getElementById('top') };
     if (id === 'work') {
       const g = geom.story;
       if (!g) return null;
       const anchor = document.getElementById('work');
       // Motion: wheel visible at p = 0.45. Static layout: top of the Selected Work block.
-      const y = engine.motion ? g.top + 0.45 * (g.height - H) : anchor ? docRect(anchor).top : g.top;
+      const y = engine.motion
+        ? g.top + 0.45 * (g.height - H)
+        : anchor
+          ? docRect(anchor).top
+          : g.top;
       return { y, color: color('story'), focus: document.querySelector<HTMLElement>('.work') };
     }
     const sec = id as SectionId;
@@ -112,7 +119,12 @@ export function createNavModule(engine: Engine): MotionModule {
       else if (under === 'skills') {
         const g = geom.skills!;
         dark = ctx.motion && sectionProgress(ctx.sy, g.top, g.height, H) < 0.08;
-      } else dark = under === 'experience' || under === 'manifesto' || under === 'contact' || under === 'footer';
+      } else
+        dark =
+          under === 'experience' ||
+          under === 'manifesto' ||
+          under === 'contact' ||
+          under === 'footer';
       const nextTheme = dark ? 'dark' : 'light';
       if (nextTheme !== theme && nav) {
         theme = nextTheme;
@@ -123,7 +135,15 @@ export function createNavModule(engine: Engine): MotionModule {
       let id = '';
       if (center === 'story') {
         const p = storyP(ctx.sy);
-        id = !ctx.motion ? (ctx.sy < H * 0.5 ? 'home' : 'work') : p < 0.05 ? 'home' : p < 0.86 ? 'work' : 'experience';
+        id = !ctx.motion
+          ? ctx.sy < H * 0.5
+            ? 'home'
+            : 'work'
+          : p < 0.05
+            ? 'home'
+            : p < 0.86
+              ? 'work'
+              : 'experience';
       } else if (center === 'experience' || center === 'skills' || center === 'about') id = center;
       else if (center === 'contact' || center === 'footer') id = 'contact';
       setActive(id);

@@ -1,5 +1,5 @@
 import type { Project } from '@/content/projects';
-import { Mockup } from '@/components/mockups/Mockup';
+import { ScreenImage } from '@/components/mockups/ScreenImage';
 
 /** Meta block: Role, Period, Team, Stack, Client. */
 export function CaseMeta({ project }: { project: Project }) {
@@ -42,9 +42,13 @@ export function CaseScreens({ project }: { project: Project }) {
       {project.screens.map((s) => (
         <li key={s.id}>
           <figure>
-            <span className="case-screen" role="img" aria-label={`${project.name}: ${s.caption} (mockup with sample data)`}>
+            <span className="case-screen">
               <span className="card-screen">
-                <Mockup id={s.id} />
+                <ScreenImage
+                  id={s.id}
+                  alt={`${project.name}: ${s.caption} (mockup with sample data)`}
+                  sizes="(max-width: 819px) 90vw, 260px"
+                />
               </span>
             </span>
             <figcaption>{s.caption}</figcaption>

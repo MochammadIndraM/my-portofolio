@@ -1,13 +1,13 @@
-import Link from 'next/link';
 import { Fragment, type CSSProperties } from 'react';
 import { profile } from '@/content/profile';
 import { captionMeta, projectBySlug, storyCards } from '@/content/projects';
-import { Mockup } from '@/components/mockups/Mockup';
+import { ScreenImage } from '@/components/mockups/ScreenImage';
 import { ArrowRightIcon, PinIcon } from '@/components/ui/icons';
 import { PixelIcon } from '@/components/pixel/PixelIcon';
 import { FlyingCursor } from './FlyingCursor';
 import { CardFace } from './CardFace';
 import { LaptopPoster } from './LaptopPoster';
+import { CardLink } from './CardLink';
 
 const nameChars = [...profile.name];
 
@@ -105,9 +105,13 @@ export function Story() {
                 <Fragment key={i}>
                   {w.br && <br />}
                   {w.chip ? (
-                    <span className="pw process-chip" style={{ '--wi': i } as CSSProperties} aria-hidden="true">
+                    <span
+                      className="pw process-chip"
+                      style={{ '--wi': i } as CSSProperties}
+                      aria-hidden="true"
+                    >
                       <span className="process-chip-shot">
-                        <Mockup id="mm-tracking" />
+                        <ScreenImage id="mm-tracking" alt="" sizes="120px" />
                       </span>
                     </span>
                   ) : (
@@ -133,17 +137,17 @@ export function Story() {
               const project = projectBySlug[card.project];
               return (
                 <li key={card.screen} className="card-item">
-                  <Link
+                  <CardLink
                     href={`/work/${project.slug}`}
                     className="card"
                     data-card={i}
                     data-slug={project.slug}
                     data-name={project.name}
                     data-meta={captionMeta(project)}
-                    aria-label={`${project.name}: ${card.label}. View case study`}
                   >
-                    <CardFace card={card} />
-                  </Link>
+                    <span className="sr-only">{`${project.name}: ${card.label}. View case study`}</span>
+                    <CardFace card={card} eager={i < 6} />
+                  </CardLink>
                   <p className="card-caption" aria-hidden="true">
                     <strong>{project.name}</strong>
                     <span>{card.label}</span>
@@ -173,7 +177,10 @@ export function Story() {
               <span className="panel-line panel-line-a">
                 {panelWords[0].map((w) => (
                   <Fragment key={w.text}>
-                    <span className={w.muted ? 'sw muted-word' : 'sw'} style={{ '--d': `${w.at}s` } as CSSProperties}>
+                    <span
+                      className={w.muted ? 'sw muted-word' : 'sw'}
+                      style={{ '--d': `${w.at}s` } as CSSProperties}
+                    >
                       {w.text}
                     </span>{' '}
                   </Fragment>
@@ -182,7 +189,10 @@ export function Story() {
               <span className="panel-line panel-line-b">
                 {panelWords[1].map((w) => (
                   <Fragment key={w.text}>
-                    <span className={w.muted ? 'sw muted-word' : 'sw'} style={{ '--d': `${w.at}s` } as CSSProperties}>
+                    <span
+                      className={w.muted ? 'sw muted-word' : 'sw'}
+                      style={{ '--d': `${w.at}s` } as CSSProperties}
+                    >
                       {w.text}
                     </span>{' '}
                   </Fragment>

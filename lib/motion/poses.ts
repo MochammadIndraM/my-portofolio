@@ -95,7 +95,13 @@ export function wheelPose(i: number, rot: number, d: StageDims): Pose {
   const angle = slot * step;
   const deg = angle / DEG;
   const scale = 1 + 0.08 * Math.max(0, 1 - Math.abs(slot));
-  return [cx + R * Math.sin(angle), cy - R * Math.cos(angle), deg, scale, Math.abs(deg) < 62 ? 1 : 0];
+  return [
+    cx + R * Math.sin(angle),
+    cy - R * Math.cos(angle),
+    deg,
+    scale,
+    Math.abs(deg) < 62 ? 1 : 0,
+  ];
 }
 
 /** Story progress windows (PRD "Koreografi scroll #story"). */
@@ -130,14 +136,22 @@ export function storyTarget(i: number, p: number, kb: number, d: StageDims): Pos
   const fan = fanPose(i, d);
   if (p < STORY.stack[0]) {
     if (i > 5) return fan;
-    return lerpPose(fan, scatterPose(i, d), eInOut(progress(STORY.scatter[0], STORY.scatter[1], p)));
+    return lerpPose(
+      fan,
+      scatterPose(i, d),
+      eInOut(progress(STORY.scatter[0], STORY.scatter[1], p)),
+    );
   }
   if (p < STORY.wheel[0]) {
     const from = i > 5 ? fan : scatterPose(i, d);
     return lerpPose(from, stackPose(i, d), eInOut(progress(STORY.stack[0], STORY.stack[1], p)));
   }
   if (p < STORY.spin[0]) {
-    return lerpPose(stackPose(i, d), wheelPose(i, kb, d), eGlide(progress(STORY.wheel[0], STORY.wheel[1], p)));
+    return lerpPose(
+      stackPose(i, d),
+      wheelPose(i, kb, d),
+      eGlide(progress(STORY.wheel[0], STORY.wheel[1], p)),
+    );
   }
   return wheelPose(i, spinRotation(p).rot + kb, d);
 }

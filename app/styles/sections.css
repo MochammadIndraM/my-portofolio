@@ -149,7 +149,7 @@
   transition: translate 250ms var(--ease-out);
 }
 .card::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -346,7 +346,7 @@
   padding-left: 20px;
 }
 .exp-bullets li::before {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   top: 0.72em;
@@ -845,6 +845,18 @@ html:not(.js) .copy-btn {
     margin-inline: auto;
   }
   .exp-stats {
+    gap: 8px;
+  }
+}
+
+/* Very narrow phones (320px): the email address must fit on one line. */
+.contact-email .btn-light {
+  max-width: 100%;
+}
+@media (max-width: 380px) {
+  .contact-actions .btn {
+    padding: 0 14px;
+    font-size: 14px;
     gap: 8px;
   }
 }
